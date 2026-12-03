@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Intelliwise: learn AI and backend systems by doing</title>
-  <meta name="description" content="Blogs, AI skills, small games, a browsable interview-notes explorer and (soon) courses. By Vijay Kumar, full-stack developer moving into AI.">
+  <title>The Intelliwise: learn tech hands-on, AI first</title>
+  <meta name="description" content="Learn tech hands-on. AI first, not AI only. Blogs, AI skills, small games, a notes explorer and (soon) courses, by Vijay Kumar in Dublin.">
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://theintelliwise.com/">
@@ -12,9 +12,17 @@
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <meta property="og:title" content="The Intelliwise">
-  <meta property="og:description" content="Learn AI and backend systems by doing. Blogs, games, notes and courses by Vijay Kumar.">
+  <meta property="og:description" content="Learn tech hands-on. AI first, not AI only. Blogs, games, notes and courses by Vijay Kumar.">
   <meta property="og:url" content="https://theintelliwise.com/">
   <meta property="og:type" content="website">
+  <!-- Google Analytics 4: same property as blogs.theintelliwise.com -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-57ZMP2XQLQ', { content_group: 'home' });
+  </script>
   <style>
     :root{
       --bg:#f6f5f2; --panel:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --rule:rgba(29,29,31,.1);
@@ -181,8 +189,6 @@
     .links a{display:flex;justify-content:space-between;text-decoration:none;padding:.55rem .75rem;border:1px solid var(--rule);border-radius:10px;font-size:.92rem;background:var(--panel)}
     .links a:hover{border-color:var(--accent)}
     .links a span{color:var(--muted)}
-    .cv{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:1.2rem}
-    .cv small{color:var(--muted);display:block}
 
     footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.88rem}
     footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -218,8 +224,8 @@
       <div class="hero">
         <div>
           <div class="eyebrow">Blogs · Games · Notes · Courses</div>
-          <h1>Learn AI and backend systems <em>by doing</em>.</h1>
-          <p class="lead">I am Vijay, a full-stack developer moving into AI. I write blogs, build small games and keep my interview notes here. Every idea comes with something you can click, so it sticks.</p>
+          <h1>Learn tech <em>hands-on</em>. AI first, not AI only.</h1>
+          <p class="lead">I am Vijay, a developer in Dublin. Here I explain technical ideas with things you can click: small games, notes you can step through and blogs in simple words. Most of it is AI: LLMs, RAG, search and agents. Some of it is the systems around AI, like backends, databases and algorithms.</p>
           <div class="cta">
             <a class="btn primary" href="https://games.theintelliwise.com/">Play a game</a>
             <a class="btn ghost" href="https://blogs.theintelliwise.com/">Read the blog</a>
@@ -264,7 +270,7 @@
           <a class="tile t-explore" href="https://explorer.theintelliwise.com/">
             <div class="ico">☰</div><span class="host">explorer.theintelliwise.com</span>
             <h3>Explorer</h3>
-            <p>My AI/ML interview notes as a guided path: short answer first, then the picture, then the trade-offs.</p>
+            <p>Notes on AI, system design and algorithms as a guided path: short answer first, then the picture, then the trade-offs.</p>
             <span class="go">Open the notes →</span>
           </a>
           <a class="tile t-courses" href="https://courses.theintelliwise.com/">
@@ -282,17 +288,17 @@
           <div><h2 id="games-h">Games to understand the concept</h2><p>One idea per game. Play for two minutes and you get the point. No sign-up for the free ones.</p></div>
           <a class="more" href="https://games.theintelliwise.com/">All games →</a>
         </div>
-        <div class="legend"><span class="badge free">Free</span> play now <span class="badge pro">Pro</span> one-time unlock, first round is playable</div>
+        <div class="legend"><span class="badge free">Free</span> play now <span class="badge pro">Pro</span> round 1 is free to try</div>
         <div class="games">
-          <a class="game" href="https://games.theintelliwise.com/softmax/"><div class="row"><span class="tr">LLMs</span><span class="badge free">Free</span></div><h3>Logits to softmax</h3><p>Drag the raw scores. Watch the probabilities and the temperature change.</p><span class="fmt">visualizer · 2 min</span></a>
-          <a class="game" href="https://games.theintelliwise.com/bm25/"><div class="row"><span class="tr">Search</span><span class="badge free">Free</span></div><h3>BM25 saturation</h3><p>Why the tenth "carry" adds almost nothing. Move k1 and b.</p><span class="fmt">visualizer · 3 min</span></a>
-          <a class="game" href="https://games.theintelliwise.com/cosine/"><div class="row"><span class="tr">Embeddings</span><span class="badge free">Free</span></div><h3>Cosine, dot and distance</h3><p>Turn and stretch two vectors. See which metric changes its mind.</p><span class="fmt">playground · 3 min</span></a>
-          <a class="game" href="https://games.theintelliwise.com/chunking/"><div class="row"><span class="tr">RAG</span><span class="badge free">Free</span></div><h3>Chunking lab</h3><p>Cut a real document into chunks and see what the retriever loses.</p><span class="fmt">playground · 4 min</span></a>
-          <a class="game locked" href="https://games.theintelliwise.com/rag-debug/"><div class="row"><span class="tr">RAG</span><span class="badge pro">Pro</span></div><h3>Spot the broken RAG plan</h3><p>Ten failing pipelines. Find the bug, get scored, read why.</p><span class="fmt">debug puzzle · 20 min</span></a>
-          <a class="game locked" href="https://games.theintelliwise.com/agent-patterns/"><div class="row"><span class="tr">Agents</span><span class="badge pro">Pro</span></div><h3>Pick the agent pattern</h3><p>Workflow, router or orchestrator? Choose for eight real cases.</p><span class="fmt">decision game · 15 min</span></a>
+          <a class="game" href="https://games.theintelliwise.com/softmax/"><div class="row"><span class="tr">LLMs</span><span class="badge free">Free</span></div><h3>Logits to softmax</h3><p>Drag the raw scores. Watch the probabilities and the temperature change.</p><span class="fmt">toy + rounds · 5 min</span></a>
+          <a class="game" href="https://games.theintelliwise.com/bm25/"><div class="row"><span class="tr">Search</span><span class="badge free">Free</span></div><h3>BM25 saturation</h3><p>Why the tenth "carry" adds almost nothing. Move k1 and b.</p><span class="fmt">curve + scorer · 6 min</span></a>
+          <a class="game" href="https://games.theintelliwise.com/vectors/"><div class="row"><span class="tr">Embeddings</span><span class="badge free">Free</span></div><h3>Cosine, dot and distance</h3><p>Turn and stretch two vectors. See which metric changes its mind.</p><span class="fmt">playground · 4 min</span></a>
+          <a class="game" href="https://games.theintelliwise.com/chunking/"><div class="row"><span class="tr">RAG</span><span class="badge free">Free</span></div><h3>Chunking lab</h3><p>Cut a real document into chunks and see what the retriever loses.</p><span class="fmt">playground · 5 min</span></a>
+          <a class="game locked" href="https://games.theintelliwise.com/pro/rag-debug/"><div class="row"><span class="tr">RAG</span><span class="badge pro">Pro</span></div><h3>Spot the broken RAG plan</h3><p>Eight broken pipelines. Find the bug, get scored, read why.</p><span class="fmt">debug puzzle · 8 rounds</span></a>
+          <a class="game locked" href="https://games.theintelliwise.com/pro/agent-patterns/"><div class="row"><span class="tr">Agents</span><span class="badge pro">Pro</span></div><h3>Pick the agent pattern</h3><p>Workflow, router or orchestrator? Choose for eight real cases.</p><span class="fmt">decision game · 8 rounds</span></a>
         </div>
         <div class="upsell">
-          <p><b>Liked the free ones?</b> Pro adds scored challenges, interview-style puzzles and progress tracking. One payment, no subscription.</p>
+          <p><b>Liked the free ones?</b> Pro has harder, scored games that are closer to real work: debugging RAG, picking agent designs, tuning search. Round 1 of each is free. Payment opens soon.</p>
           <a class="btn primary" href="https://games.theintelliwise.com/pro/">See what Pro has</a>
         </div>
       </section>
@@ -301,12 +307,12 @@
       <section id="explorer" aria-labelledby="ex-h">
         <div class="explorer">
           <div>
-            <h2 id="ex-h">Explorer: my interview notes, as a path</h2>
-            <p style="color:var(--muted);margin:.6rem 0 0">Each topic is a short numbered path. You read the short answer first, step through the diagram, then open the trade-offs. It is the same bank I use to prepare myself.</p>
+            <h2 id="ex-h">Explorer: notes you can step through</h2>
+            <p style="color:var(--muted);margin:.6rem 0 0">Each topic is a short numbered path. You read the short answer first, step through the diagram, then open the trade-offs. I use the same notes for my own study.</p>
             <ul class="ticks">
               <li>AI/ML and LLM system design: RAG, vector databases, serving, agents, evals</li>
               <li>Animated simulations of the mechanism, not static pictures</li>
-              <li>Quiz-me mode and your own progress, saved in your browser</li>
+              <li>Flashcards and timed rounds, with your progress saved in your browser</li>
             </ul>
             <div class="cta"><a class="btn primary" href="https://explorer.theintelliwise.com/">Open Explorer</a></div>
           </div>
@@ -358,19 +364,15 @@
           <div>
             <h2 id="about-h">About</h2>
             <p>I am Vijay Kumar, a full-stack developer based in Dublin with 10+ years of experience. Since October 2024 I work at T-Pro, where I build the backend for Scribe, an AI agent that turns clinical conversations into structured notes.</p>
-            <p>Before that I worked at Nutanix, Oracle, Cisco, Hansel.io, IGP.com and Mantra Labs. Now I am moving into AI and ML: LLMs, RAG, fine-tuning, agentic systems and MCP. I am also doing a part-time MSc in Computer Science (AI) at the University of Galway.</p>
+            <p>Before that I worked at Nutanix, Oracle, Cisco, Hansel.io, IGP.com and Mantra Labs. Now I am moving into AI and ML: LLMs, RAG, fine-tuning, agentic systems and MCP. I am also doing a part-time MSc in Computer Science (AI) at the University of Galway, from September 2025 to August 2027.</p>
             <p>I started this site to write down what I learn in plain words, and to build small things that make hard ideas easy to see.</p>
             <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Fine-tuning</span><span class="chip">Agents</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">NestJS</span><span class="chip">Kubernetes</span></div>
-            <div class="cv card" style="margin-top:1.3rem">
-              <div><b>Download my CV</b><small>PDF, generic version · updated 2026-12 <span style="opacity:.7">(auto-updated from the master CV)</span></small></div>
-              <a class="btn primary" href="/assets/cv/Vijay-Kumar-CV.pdf" download>Download PDF</a>
-            </div>
           </div>
           <div>
             <div class="card"><h3>Now and before</h3>
               <ul class="timeline">
+                <li><time>2025 – 27</time><span>MSc CS (AI), University of Galway, part-time</span></li>
                 <li><time>2024 – now</time><span>T-Pro, Dublin: full-stack, Scribe AI agent backend</span></li>
-                <li><time>2026 – 27</time><span>MSc CS (AI), University of Galway, part-time</span></li>
                 <li><time>2023 – 24</time><span>Nutanix</span></li>
                 <li><time>2022 – 23</time><span>Oracle</span></li>
                 <li><time>2019 – 22</time><span>Cisco</span></li>
