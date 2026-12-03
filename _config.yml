@@ -1,0 +1,6 @@
+# GitHub Pages runs Jekyll on this repo. Keep documentation out of the build:
+# it is not a site page, and Liquid examples in Markdown would fail the build
+# (that is what blocked the 3 Dec 2026 deploy of the shared header).
+exclude:
+  - assets/header/README.md
+  - README.md
