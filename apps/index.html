@@ -94,6 +94,9 @@
     .app li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
     .app li b{color:var(--ink);font-weight:650}
     .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+    .plat .chip{background:transparent;border:1px solid var(--rule);color:var(--ink)}
+    .plat .chip.plabel{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+    .plat .chip small{color:var(--muted);font-weight:500;margin-left:.3rem}
     .chip{font-size:.78rem;padding:.2rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
     .app .foot{margin-top:auto;padding-top:.6rem;display:grid;gap:.7rem}
     .app .note{margin:0;font-size:.82rem;color:var(--muted);border-left:3px solid var(--rule);padding-left:.7rem}
@@ -220,7 +223,7 @@
           <article class="app" aria-labelledby="marg-h">
             <div class="top"><span class="kind">Study · RAG + chat</span><span class="badge live">Live</span></div>
             <h3 id="marg-h">Marginalia</h3>
-            <p class="pitch">Chat with your own files and get answers that point to the exact page or moment.</p>
+            <p class="pitch">A study partner that reads what you study: YouTube videos and playlists, web pages, PDFs and your own files. It writes summaries, notes, mind maps and quizzes, and answers your questions with a link to the exact page or moment.</p>
             <div class="mock" aria-hidden="true">
               <div class="bar"><i></i><i></i><i></i>&nbsp;marginalia.theintelliwise.com</div>
               <div class="m-body">
@@ -232,14 +235,15 @@
               </div>
             </div>
             <ul>
-              <li><b>Workspace.</b> Upload PDFs, Word files, slides, spreadsheets, pictures, audio or video, and ask across all of them.</li>
-              <li><b>Library.</b> Videos, web pages and PDFs you save, each with a summary, notes, mind map and quiz.</li>
-              <li><b>Study panel.</b> Summary, mind map, quiz and chat on any page, with a browser extension. It also runs on this site, so look for the Marginalia button at the bottom of the page.</li>
-              <li><b>Shows its sources.</b> The passages used for an answer are listed, with links into your files. Web search is a switch: Auto, On or Off.</li>
+              <li><b>Study panel on YouTube.</b> Summary, breakdown (study notes), mind map, quiz, a podcast-style story in English, Hinglish or Hindi, and chat. Answers link to the moment in the video.</li>
+              <li><b>Playlists.</b> Ask which video covers a topic, find similar videos, and get course notes, a topic mind map and a quiz across the whole playlist.</li>
+              <li><b>Any web page or PDF.</b> Open the panel on an article, a blog post, docs or a paper. On research papers it adds a paper card: problem, method, results and limits.</li>
+              <li><b>Workspace (RAG + chat).</b> Upload PDFs, Word files, slides, spreadsheets, pictures, audio or video, and ask across them. The sources used for an answer are listed with links into your files, and web search can be added with a switch: Auto, On or Off.</li>
+              <li><b>Library.</b> Press Save and what you studied stays with its results on any device. Unsaved material is deleted after 24 hours.</li>
             </ul>
             <div class="foot">
-              <div class="chips"><span class="chip">Web workspace</span><span class="chip">Browser extension</span><span class="chip">Free account</span></div>
-              <p class="note">Answers come from an AI model. You can add your own OpenRouter key under Key &amp; model.</p>
+              <div class="chips plat"><span class="chip plabel">Available as</span><span class="chip">Web workspace</span><span class="chip">Chrome &amp; Firefox extension</span><span class="chip">Study panel on websites</span></div>
+              <p class="note">Answers come from an AI model. Free account. The extension can also use your own OpenRouter key and model.</p>
               <div class="cta" style="margin:0"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a></div>
             </div>
           </article>
@@ -247,7 +251,7 @@
           <article class="app" aria-labelledby="argus-h">
             <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
             <h3 id="argus-h">Argus Drive</h3>
-            <p class="pitch">Practice for the driving test. It plans a route around the test centre you pick, so you learn the roads, not one route.</p>
+            <p class="pitch">A mock driving test examiner for Dublin. It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
             <div class="mock" aria-hidden="true">
               <div class="bar"><i></i><i></i><i></i>&nbsp;argus.theintelliwise.com</div>
               <div class="a-body">
@@ -265,14 +269,16 @@
               <div class="a-key"><span><i style="background:#334155"></i>junction</span><span><i style="background:#d9961a"></i>roundabout</span><span><i style="background:#16a34a"></i>hill start</span><span><i style="background:#8b5cf6"></i>turnabout</span><span><i style="background:#ec4899"></i>reverse</span></div>
             </div>
             <ul>
-              <li><b>One route, planned for you.</b> Pick a place, such as a driving test centre, and it builds a practice route around it.</li>
-              <li><b>Every manoeuvre the test asks for.</b> Junctions, roundabouts, hill starts, turnabouts, reversing around a corner and pulling in are marked on the map.</li>
-              <li><b>Spoken directions</b> while you drive, plus speed-enforcement zones and road closures on the route.</li>
-              <li><b>Replay and feedback.</b> It records your location and speed, shows the drive back on the map, and gives automatic feedback.</li>
+              <li><b>Practice routes, planned for you.</b> Pick a Dublin test centre, where you are now, or a spot on the map, and a length. It builds a loop that covers what the test covers: roundabouts, junctions, hill starts, turnabouts and reversing around a corner. "Another variation" gives a different route from the same place.</li>
+              <li><b>Preview the drive.</b> A pretend car drives the route first, so you see and hear every direction before you go. You can also open the route in Google Maps.</li>
+              <li><b>Three ways to drive.</b> A mock test with an instructor-style voice, directions to a destination you choose, or a free drive that is marked afterwards.</li>
+              <li><b>Records your drive.</b> GPS only, no camera, also with the screen locked on the phone.</li>
+              <li><b>Report and replay.</b> Faults graded minor, serious or dangerous under the RSA headings, pinned on a map, with a pass or fail by the RSA rules and a replay of the drive.</li>
             </ul>
             <div class="foot">
-              <div class="chips"><span class="chip">Built for Ireland (RSA)</span><span class="chip">Web app</span></div>
-              <p class="note">Practice only. These are not official RSA test routes, and it does not replace a driving instructor.</p>
+              <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">Mobile <small>iOS and Android app</small></span></div>
+              <div class="chips"><span class="chip">Built for Dublin (RSA)</span><span class="chip">Argus account</span></div>
+              <p class="note">Practice only. The routes are planned from open map data and are not official RSA test routes. It does not replace a driving instructor.</p>
               <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive →</a></div>
             </div>
           </article>
