@@ -1,0 +1,30 @@
+/* App detail pages (/apps/marginalia/, /apps/argus/). Loads after ideas.css and reuses its tokens. */
+.badge.live{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.ahero{padding:1.4rem 0 1.6rem;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+@media(max-width:860px){.ahero{grid-template-columns:1fr;gap:1.4rem}}
+.plat-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.plat-chips li{font-size:.85rem;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--rule);background:var(--panel)}
+.plat-chips li.lbl{border:0;background:transparent;padding-left:0;color:var(--muted);font-weight:650}
+.glance{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:1.1rem 1.2rem}
+.glance b.t{font-size:1.05rem}
+.glance dl{margin:.6rem 0 0;display:grid;gap:.55rem}
+.glance dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.glance dd{margin:.05rem 0 0}
+.note-box{margin:0;padding:.8rem 1rem;border-radius:12px;background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);font-size:.92rem}
+.caps.feat li b{display:block;margin-bottom:.15rem}
+.caps.feat li span{color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1rem;align-items:start}
+.shots figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:.6rem}
+.shots figure.wide{grid-column:1/-1}
+.shots figure.small{grid-column:1/-1;max-width:34rem}
+.shots img{display:block;width:100%;height:auto;border-radius:12px}
+.shots figcaption{font-size:.88rem;color:var(--muted);padding:.55rem .4rem .2rem}
+.avail{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.avail .panel h3{margin:0 0 .3rem;font-size:1.1rem}
+.avail .panel .btn{margin-top:.8rem}
+.avail .panel .go{margin-top:.7rem}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+@media(max-width:800px){.start{grid-template-columns:1fr}}
+.start .cta{margin-top:1rem}
+.also{margin:1rem 0 0;color:var(--muted);font-size:.92rem}
+.dnote{color:var(--muted);font-size:.88rem;margin:.9rem 0 0}

@@ -1,0 +1,161 @@
+---
+---
+{%- assign app_id = page.app_id -%}
+{%- assign page_url = page.url | prepend: site.url -%}
+{%- assign og_image = "/assets/apps/og/" | append: app_id | append: ".png" | prepend: site.url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}: {{ page.title_tag | escape }} | The Intelliwise</title>
+  <meta name="description" content="{{ page.meta_description | escape }}">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="{{ page_url }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/header/header.css">
+  <link rel="stylesheet" href="/assets/apps/ideas.css">
+  <link rel="stylesheet" href="/assets/apps/app-detail.css">
+  <script src="/assets/header/header.js" defer></script>
+  <meta property="og:site_name" content="The Intelliwise">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }}: {{ page.title_tag | escape }}">
+  <meta property="og:description" content="{{ page.meta_description | escape }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.og_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}: {{ page.title_tag | escape }}">
+  <meta name="twitter:description" content="{{ page.meta_description | escape }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ page.og_alt | escape }}">
+  <!-- Google Analytics 4: same property as the Apps page. content_group "apps", plus the app id. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-57ZMP2XQLQ', { content_group: 'apps', app_id: {{ app_id | jsonify }} });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include iw-header.html %}
+
+  <main id="main" data-app-page="{{ app_id | escape }}">
+    <div class="wrap">
+
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">Apps</a> <span aria-hidden="true">›</span> <a href="/apps/#live">Live now</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ page.title | escape }}</span></nav>
+
+      <!-- HERO -->
+      <section class="ahero" aria-labelledby="app-h">
+        <div>
+          <div class="row"><span class="tr">{{ page.kind | escape }}</span><span class="badge live">Live</span></div>
+          <h1 id="app-h">{{ page.title | escape }}</h1>
+          <p class="lead">{{ page.pitch | escape }}</p>
+          <div class="cta">
+            <a class="btn primary" href="{{ page.try_url }}" data-track="try_{{ app_id }}">{{ page.try_label | escape }}</a>
+            {% for b in page.hero_buttons %}<a class="btn" href="{{ b.url }}"{% if b.external %} target="_blank" rel="noopener"{% endif %} data-track="{{ b.track }}">{{ b.label | escape }}</a>{% endfor %}
+          </div>
+          <ul class="plat-chips" aria-label="Platforms"><li class="lbl">Available on</li>{% for p in page.platforms %}<li>{{ p | escape }}</li>{% endfor %}</ul>
+        </div>
+        <aside class="glance" aria-labelledby="glance-h">
+          <b class="t" id="glance-h">At a glance</b>
+          <dl>{% for g in page.glance %}<div><dt>{{ g.k | escape }}</dt><dd>{{ g.v | escape }}</dd></div>{% endfor %}</dl>
+        </aside>
+      </section>
+
+      <!-- WHAT IT IS -->
+      <section class="two" aria-labelledby="what-h">
+        <div class="panel">
+          <h2 id="what-h">What it is</h2>
+          {% for p in page.what %}<p>{{ p | escape }}</p>{% endfor %}
+        </div>
+        <div class="panel">
+          <h2 id="who-h">Who it is for</h2>
+          <ul class="ticks">{% for w in page.who %}<li>{{ w | escape }}</li>{% endfor %}</ul>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section aria-labelledby="feat-h">
+        <div class="sec-head"><h2 id="feat-h">Key features</h2></div>
+        <ol class="caps feat">{% for f in page.features %}<li><b>{{ f.t | escape }}</b><span>{{ f.d | escape }}</span></li>{% endfor %}</ol>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section aria-labelledby="how-h">
+        <div class="sec-head"><h2 id="how-h">How it works</h2><p>{{ page.how_intro | escape }}</p></div>
+        <ol class="story">{% for s in page.steps %}<li>{{ s | escape }}</li>{% endfor %}</ol>
+        {% if page.how_note %}<p class="note-box" style="margin-top:1.2rem">{{ page.how_note | escape }}</p>{% endif %}
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section aria-labelledby="shots-h">
+        <div class="sec-head"><h2 id="shots-h">Screenshots</h2><p>{{ page.shots_intro | escape }}</p></div>
+        <div class="shots">
+          {% for s in page.shots %}<figure class="{{ s.cls }}"><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" decoding="async" alt="{{ s.alt | escape }}"><figcaption>{{ s.cap | escape }}</figcaption></figure>{% endfor %}
+        </div>
+      </section>
+
+      <!-- PLATFORMS AND AVAILABILITY -->
+      <section id="platforms" aria-labelledby="plat-h">
+        <div class="sec-head"><h2 id="plat-h">Platforms and availability</h2></div>
+        <div class="avail">
+          {% for a in page.availability %}<div class="panel"><h3>{{ a.name | escape }}</h3><p>{{ a.detail | escape }}</p><a class="btn small" href="{{ a.url }}"{% if a.external %} target="_blank" rel="noopener"{% endif %} data-track="{{ a.track }}">{{ a.label | escape }}</a></div>{% endfor %}
+        </div>
+        {% if page.avail_note %}<p class="also">{{ page.avail_note | escape }}{% if page.avail_link %} <a href="{{ page.avail_link }}">{{ page.avail_link_label | escape }}</a>.{% endif %}</p>{% endif %}
+        {% if page.disclaimer %}<p class="note-box" style="margin-top:1rem">{{ page.disclaimer | escape }}</p>{% endif %}
+      </section>
+
+      <!-- SIGN UP / TRY -->
+      <section id="start" aria-labelledby="start-h">
+        <div class="start">
+          <div>
+            <h2 id="start-h">How to sign up and try it</h2>
+            <ol class="story">{% for s in page.signup %}<li>{{ s | escape }}</li>{% endfor %}</ol>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 .4rem">{{ page.signup_title | escape }}</h3>
+            <p class="muted" style="margin:0">{{ page.signup_text | escape }}</p>
+            <div class="cta">
+              <a class="btn primary" href="{{ page.try_url }}" data-track="try_{{ app_id }}_bottom">{{ page.try_label | escape }}</a>
+              {% for b in page.hero_buttons %}<a class="btn" href="{{ b.url }}"{% if b.external %} target="_blank" rel="noopener"{% endif %} data-track="{{ b.track }}_bottom">{{ b.label | escape }}</a>{% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-h">
+        <div class="sec-head"><h2 id="faq-h">Questions and answers</h2></div>
+        <div class="faq">
+          {% for f in page.faq %}<details><summary>{{ f.q | escape }}</summary><p>{{ f.a | escape }}</p></details>{% endfor %}
+        </div>
+      </section>
+
+      <p class="back"><a href="/apps/">← Back to all apps</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><a href="https://blogs.theintelliwise.com/">Blogs</a><a href="https://ai-skills.theintelliwise.com/">AI Skills</a><a href="https://games.theintelliwise.com/">Games</a><a href="https://explorer.theintelliwise.com/">Explorer</a><a href="https://theintelliwise.com/apps/">Apps</a><a href="https://courses.theintelliwise.com/">Courses</a><a href="https://tools.theintelliwise.com/">Tools</a></div>
+      <p>Learn tech hands-on. AI first, not AI only.</p>
+    </div>
+  </footer>
+  <script>
+    // Click events for the buttons that carry data-track (GA4, same property as the Apps page).
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-track]");
+      if (!a || !window.gtag) return;
+      try { gtag("event", a.getAttribute("data-track"), { app_id: {{ app_id | jsonify }} }); } catch (err) {}
+    });
+  </script>
+</body>
+</html>

@@ -137,6 +137,9 @@
     .idea h3 a.idea-link{text-decoration:none}
     .idea h3 a.idea-link:hover{text-decoration:underline}
     .idea .see{border-style:dashed}
+    .app h3 a.app-link{text-decoration:none}
+    .app h3 a.app-link:hover{text-decoration:underline}
+    .app .cta .see{border-style:dashed}
     .idea .acts{margin-top:auto;padding-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
     .vote{display:inline-flex;align-items:center;gap:.45rem}
     .vote .n{font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 .45rem;font-size:.8rem;min-width:1.4rem;text-align:center}
@@ -229,7 +232,7 @@
 
           <article class="app" id="marginalia" aria-labelledby="marg-h">
             <div class="top"><span class="kind">AI assistant · RAG + LLM</span><span class="badge live">Live</span></div>
-            <h3 id="marg-h">Marginalia</h3>
+            <h3 id="marg-h"><a class="app-link" href="/apps/marginalia/">Marginalia</a></h3>
             <p class="pitch">An AI assistant built on RAG and an LLM. Upload your documents, images, audio or video, and ask questions across them. Each answer shows its evidence, so you can check where it came from.</p>
             <div class="mock" aria-hidden="true">
               <div class="bar"><i></i><i></i><i></i>&nbsp;marginalia.theintelliwise.com</div>
@@ -251,13 +254,13 @@
             <div class="foot">
               <div class="chips plat"><span class="chip plabel">Available as</span><span class="chip">Web app</span></div>
               <p class="note">Answers come from an AI model. Free account.</p>
-              <div class="cta" style="margin:0"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a></div>
+              <div class="cta" style="margin:0"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a><a class="btn see" href="/apps/marginalia/" data-track="details_marginalia">See full details</a></div>
             </div>
           </article>
 
           <article class="app" id="argus" aria-labelledby="argus-h">
             <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
-            <h3 id="argus-h">Argus Drive</h3>
+            <h3 id="argus-h"><a class="app-link" href="/apps/argus/">Argus Drive</a></h3>
             <p class="pitch">A mock driving test examiner for Ireland (RSA test). It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
             <figure class="shot-real">
               <img src="/assets/apps/argus-route-preview.webp" width="560" height="782" loading="lazy" decoding="async" alt="Argus Drive route screen: a planned practice route on the map with junctions, roundabouts and a hill start marked, the summary 63 min and 14.22 km, and buttons Drive this route, Preview, Another variation, Open in Google Maps / Waze.">
@@ -274,7 +277,7 @@
               <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">iPhone <small>App Store, Ireland</small></span></div>
               <div class="chips"><span class="chip">Built for Ireland's RSA test</span><span class="chip">Dublin test centres for now</span><span class="chip">Free</span></div>
               <p class="note">Practice only. The routes are planned from open map data and are not official RSA test routes. It does not replace a driving instructor.</p>
-              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive in browser →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">Get the iPhone app on the App Store ↗</a></div>
+              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive in browser →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">Get the iPhone app on the App Store ↗</a><a class="btn see" href="/apps/argus/" data-track="details_argus">See full details</a></div>
               <p class="note" style="border:0;padding:0">iPhone app available in Ireland.</p>
             </div>
           </article>
@@ -414,6 +417,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
     function track(name, params) { try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {} }
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-track]"); if (a) track(a.getAttribute("data-track")); });
 
     // ---- this browser: an id, and the ideas it has voted for ----
     var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
