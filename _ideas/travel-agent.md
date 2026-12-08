@@ -41,7 +41,7 @@ later:
 early:
   - Early access to try the first version before it opens to everyone.
   - A say in the features. We would ask early sign-ups what matters most when they plan a trip.
-  - Founding-member pricing, if we ever charge for it. Nothing is decided yet.
+  - It will be free.
 faq:
   - q: Is Travel Agent available now?
     a: No. It is a proposal on this page. Votes and early sign-ups help decide if it gets built.
@@ -49,6 +49,8 @@ faq:
     a: It is a picture of how you like to travel, such as your pace, food, budget and interests. The plan is built around it.
   - q: Do I have to take the quiz?
     a: No. The quiz is optional. The short profile is enough to start.
+  - q: Is it free?
+    a: Yes. It will be free.
   - q: Does it book flights or hotels?
     a: Not in the first version. Booking is a later idea.
 ---

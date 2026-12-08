@@ -123,7 +123,7 @@
           <div>
             <h2 id="early-h">What early sign-up gets you</h2>
             <ul class="ticks">{% for e in page.early %}<li>{{ e | escape }}</li>{% endfor %}</ul>
-            <p class="muted small-t">Signing up is not a payment, and you can change your mind. It only tells us what is worth building.</p>
+            <p class="muted small-t">Signing up is only a way to tell us what is worth building.</p>
           </div>
           <div class="card">
             <h3>Sign up early for {{ page.title | escape }}</h3>
@@ -134,7 +134,7 @@
               <fieldset>
                 <legend>How keen are you? <small style="font-weight:400;color:var(--muted)">(optional)</small></legend>
                 <label class="opt"><input type="radio" name="level" value="would_use"><span>I would use it<small>Tell me when it is ready.</small></span></label>
-                <label class="opt"><input type="radio" name="level" value="would_pay"><span>I would pay for it<small>A real signal. No payment now.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="would_use_regularly"><span>I'd use it regularly<small>A strong signal that it is worth building.</small></span></label>
                 <label class="opt"><input type="radio" name="level" value="keep_me_posted" checked><span>Just keep me posted<small>I am curious.</small></span></label>
               </fieldset>
               <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

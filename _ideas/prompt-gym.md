@@ -38,14 +38,14 @@ later:
 early:
   - Early access to try the first version before it opens to everyone.
   - A say in the drills and features. We would ask early sign-ups what they want to practise.
-  - Founding-member pricing, if we ever charge for it. Nothing is decided yet.
+  - It will be free.
 faq:
   - q: Is Prompt Gym available now?
     a: No. It is a proposal. Votes and early sign-ups help decide if it gets built.
   - q: Do I need to be a developer?
     a: No. The drills are for anyone who uses AI tools, at work or for study.
-  - q: Does signing up cost anything?
-    a: No. It is not a payment. It only tells us that you are interested.
+  - q: Is it free?
+    a: Yes. It will be free.
   - q: What happens to my email?
     a: It is only used to tell you about this idea. It is never shared or sold, and you can ask us to remove it.
 ---

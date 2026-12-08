@@ -30,7 +30,7 @@ When you change `Code.gs` later: **Deploy → Manage deployments → Edit → Ne
 | --- | --- | --- |
 | Ideas | The starter ideas and ideas visitors suggest. Visitor ideas start as `pending`. Change `status` to `approved` to show one on the page. | Public once approved (title and text only) |
 | Votes | Time, idea, random browser id. No email, no IP. | Only you |
-| Signups | Time, email, idea, level (`would_use`, `would_pay`, `keep_me_posted`) | Only you |
+| Signups | Time, email, idea, level (`would_use`, `would_use_regularly`, `keep_me_posted`). An older `would_pay` value is accepted and stored as `would_use_regularly`. | Only you |
 
 The page only ever receives vote and sign-up **counts**, never emails.
 

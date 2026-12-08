@@ -38,7 +38,7 @@ later:
 early:
   - Early access to try the first version before it opens to everyone.
   - A say in what it shows first. We would ask early sign-ups which problems they debug most.
-  - Founding-member pricing, if we ever charge for it. Nothing is decided yet.
+  - It will be free.
 faq:
   - q: Is RAG Debugger available now?
     a: No. It is a proposal. Votes and early sign-ups help decide if it gets built.
@@ -46,6 +46,6 @@ faq:
     a: RAG stands for retrieval-augmented generation. It means an AI app that first finds relevant parts of your documents, and then writes an answer using them.
   - q: Do I need to change my app to use it?
     a: The first version is planned as a separate tool. You load your documents and a question, and look at the results.
-  - q: Does signing up cost anything?
-    a: No. It is not a payment. It only tells us that you are interested.
+  - q: Is it free?
+    a: Yes. It will be free.
 ---

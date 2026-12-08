@@ -38,7 +38,7 @@ later:
 early:
   - Early access to try the first version before it opens to everyone.
   - A say in the example tasks and features. We would ask early sign-ups what they want to learn.
-  - Founding-member pricing, if we ever charge for it. Nothing is decided yet.
+  - It will be free.
 faq:
   - q: Is Agent Stepper available now?
     a: No. It is a proposal. Votes and early sign-ups help decide if it gets built.
@@ -46,6 +46,6 @@ faq:
     a: An AI agent is a program that uses AI to plan a task, use tools such as search, and keep going until the task is done.
   - q: Is it only for learning?
     a: Learning is the main goal. It could also help developers debug their own agents later.
-  - q: Does signing up cost anything?
-    a: No. It is not a payment. It only tells us that you are interested.
+  - q: Is it free?
+    a: Yes. It will be free.
 ---
