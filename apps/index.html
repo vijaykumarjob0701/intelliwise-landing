@@ -17,6 +17,15 @@
   <meta property="og:description" content="Two apps you can use now, and new app ideas you can vote on.">
   <meta property="og:url" content="https://theintelliwise.com/apps/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://theintelliwise.com/assets/apps/og/apps.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Real screenshots of two apps from The Intelliwise: the Marginalia workspace answering a question with its sources, and the Argus Drive route screen on a phone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apps | The Intelliwise">
+  <meta name="twitter:description" content="Two apps you can use now, and new app ideas you can vote on.">
+  <meta name="twitter:image" content="https://theintelliwise.com/assets/apps/og/apps.png">
+  <meta name="twitter:image:alt" content="Real screenshots of two apps from The Intelliwise: the Marginalia workspace answering a question with its sources, and the Argus Drive route screen on a phone.">
   <!-- Google Analytics 4: same property as blogs.theintelliwise.com -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
   <script>
@@ -182,28 +191,29 @@
     footer p{margin:0}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-    /* ---- horizontal full-width cards, snapshot and content side by side, alternating (added for the redesign) ---- */
+    /* ---- horizontal full-width cards: 16:10 snapshot on one side, minimal text on the other, alternating ---- */
     .apps,.ideas{display:grid;grid-template-columns:1fr;gap:1.4rem}
     .app,.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden;align-items:stretch}
-    .snap{position:relative;display:flex;align-items:center;justify-content:center;padding:1.6rem;background:var(--accent-soft);min-width:0}
+    .snap{position:relative;display:block;aspect-ratio:16/10;min-width:0;overflow:hidden;background:var(--accent-soft)}
     .idea .snap{background:color-mix(in srgb,var(--amber-soft) 60%,var(--panel))}
-    .snap img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
-    .snap-og img{border-radius:14px}
-    .snap-visitor{color:var(--amber)}
+    .snap img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top;border:0;border-radius:0;box-shadow:none}
+    .snap-visitor{display:flex;align-items:center;justify-content:center;color:var(--amber)}
     .snap-visitor svg{width:4.5rem;height:4.5rem;opacity:.8}
-    .card-body{display:flex;flex-direction:column;gap:.7rem;padding:1.6rem 1.8rem;min-width:0}
-    .idea .card-body{gap:.5rem;justify-content:center}
-    .idea .card-body h3{font-size:1.45rem}
-    .idea .card-body p{font-size:1rem}
-    .app .card-body .foot{margin-top:auto}
+    .card-body{display:flex;flex-direction:column;justify-content:center;gap:.65rem;padding:1.5rem 1.8rem;min-width:0}
+    .card-body h3{margin:0;font-size:1.6rem;letter-spacing:-.03em}
+    .card-body .pitch{margin:0;font-size:1.05rem}
+    .app ul,.idea ul{margin:.1rem 0 .2rem;padding:0;list-style:none;display:grid;gap:.4rem;color:var(--muted);font-size:.97rem}
+    .app li,.idea li{padding-left:1.4rem;position:relative}
+    .app li::before,.idea li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+    .idea li::before{color:var(--amber)}
+    .card-body .cta{margin:.4rem 0 0}
+    .idea .card-body .acts{margin-top:.4rem;padding-top:0}
     /* even cards: content on the left, snapshot on the right */
     .apps > :nth-child(even) > .snap,.ideas > :nth-child(even) > .snap{order:2}
-    @media(min-width:768px){.app > .snap{align-items:flex-start;padding-top:2.2rem}}
     @media(max-width:767px){
       .app,.idea{grid-template-columns:1fr}
       .apps > :nth-child(even) > .snap,.ideas > :nth-child(even) > .snap{order:0}
-      .snap{padding:1rem}
-      .card-body{padding:1.15rem 1.15rem 1.25rem}
+      .card-body{padding:1.15rem 1.15rem 1.3rem}
     }
   </style>
 </head>
@@ -256,53 +266,37 @@
 
           <article class="app" id="argus" aria-labelledby="argus-h">
             <div class="snap snap-shot">
-              <img src="/assets/apps/argus/route-map.webp" width="640" height="388" loading="lazy" decoding="async" alt="Argus Drive route screen: a planned practice route on a map of Dublin, with numbered junctions, roundabouts and a hill start marked. A banner says Practice route. Not an official RSA test route.">
+              <img src="/assets/apps/argus/card.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Argus Drive on a phone, three real screens side by side: the New practice route planner, a planned practice route on a map of Dublin, and the drive screen with the next direction and the speed limit.">
             </div>
             <div class="card-body">
-            <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
-            <h3 id="argus-h"><a class="app-link" href="/apps/argus/">Argus Drive</a></h3>
-            <p class="pitch">A mock driving test examiner for Ireland (RSA test). It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
-            <ul>
-              <li><b>Practice routes, planned for you.</b> Pick a test centre or where you are now, and a length of 30, 45 or 60 minutes. You can avoid toll roads and unpaved roads, and routes never use motorways. For now the test centres on offer are three in Dublin. It builds a loop that covers what the test covers: roundabouts, junctions, hill starts, turnabouts and reversing around a corner. "Another variation" gives a different route from the same place.</li>
-              <li><b>Preview the drive.</b> A pretend car drives the route first, so you see and hear every direction before you go. You can also open the route in Google Maps or Waze.</li>
-              <li><b>Three ways to drive.</b> A mock test with an instructor-style voice, directions to a destination you choose, or a free drive that is marked afterwards.</li>
-              <li><b>Spoken directions</b> while you drive. You choose the voice and how fast it speaks.</li>
-              <li><b>Records your drive.</b> Location and speed only: no video, no sound. The phone app keeps recording with the screen locked.</li>
-              <li><b>Report and replay.</b> Faults graded minor, serious or dangerous under the RSA headings, pinned on a map, with a pass or fail by the RSA rules and a replay of the drive.</li>
-            </ul>
-            <div class="foot">
-              <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">iPhone <small>App Store, Ireland</small></span></div>
-              <div class="chips"><span class="chip">Built for Ireland's RSA test</span><span class="chip">Dublin test centres for now</span><span class="chip">Free</span></div>
-              <p class="note">Practice only. The routes are planned from open map data and are not official RSA test routes. It does not replace a driving instructor.</p>
-              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive in browser →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">Get the iPhone app on the App Store ↗</a><a class="btn see" href="/apps/argus/" data-track="details_argus">See full details</a></div>
-              <p class="note" style="border:0;padding:0">iPhone app available in Ireland.</p>
-            </div>
+              <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
+              <h3 id="argus-h"><a class="app-link" href="/apps/argus/">Argus Drive</a></h3>
+              <p class="pitch">A mock driving test examiner for Ireland's RSA test.</p>
+              <ul>
+                <li>Practice routes planned around a test centre</li>
+                <li>Spoken directions while you drive</li>
+                <li>A report after the drive, in the RSA format</li>
+              </ul>
+              <div class="cta"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">iPhone app (Ireland) ↗</a><a class="btn see" href="/apps/argus/" data-track="details_argus">See full details</a></div>
             </div>
           </article>
 
           <article class="app" id="marginalia" aria-labelledby="marg-h">
             <div class="snap snap-shot">
-              <img src="/assets/apps/marginalia/workspace.webp" width="1500" height="838" loading="lazy" decoding="async" alt="The Marginalia workspace: a chat area that says What would you like to know, a message box with a paperclip for attaching files, and a sidebar with search for chats, Collections and a Library.">
+              <img src="/assets/apps/marginalia/card.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Marginalia workspace answering questions about an uploaded PDF. Each answer has page citations, the Sources panel shows the passages used, and the real PDF page is open beside them.">
             </div>
             <div class="card-body">
-            <div class="top"><span class="kind">AI assistant · RAG + LLM</span><span class="badge live">Live</span></div>
-            <h3 id="marg-h"><a class="app-link" href="/apps/marginalia/">Marginalia</a></h3>
-            <p class="pitch">An AI assistant built on RAG and an LLM. Upload your documents, images, audio or video, and ask questions across them. Each answer shows its evidence, so you can check where it came from.</p>
-            <ul>
-              <li><b>Ask across your files.</b> Upload documents, images, audio or video, and ask questions across all of them.</li>
-              <li><b>Evidence with every answer.</b> Each answer shows where it came from: the passage in a file, the page, the moment in a video or audio, or the web source. Claims that are not backed by a source are flagged.</li>
-              <li><b>Web search: Auto, On or Off.</b> You choose if it can use the web. You can also ask questions without any files.</li>
-              <li><b>Library.</b> Your saved videos, web pages and PDFs stay in one place.</li>
-            </ul>
-            <p class="note" style="margin:0">It is also integrated on <a href="https://blogs.theintelliwise.com/">The Intelliwise blogs</a>.</p>
-            <div class="foot">
-              <div class="chips plat"><span class="chip plabel">Available as</span><span class="chip">Web app</span></div>
-              <p class="note">Answers come from an AI model. Free account.</p>
-              <div class="cta" style="margin:0"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a><a class="btn see" href="/apps/marginalia/" data-track="details_marginalia">See full details</a></div>
-            </div>
+              <div class="top"><span class="kind">AI assistant · RAG + LLM</span><span class="badge live">Live</span></div>
+              <h3 id="marg-h"><a class="app-link" href="/apps/marginalia/">Marginalia</a></h3>
+              <p class="pitch">Ask questions across your own files, and see the evidence for every answer.</p>
+              <ul>
+                <li>Documents, images, audio and video</li>
+                <li>Evidence shown with each answer</li>
+                <li>Web search: Auto, On or Off</li>
+              </ul>
+              <div class="cta"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a><a class="btn see" href="/apps/marginalia/" data-track="details_marginalia">See full details</a></div>
             </div>
           </article>
-
 
         </div>
       </section>
@@ -316,57 +310,71 @@
         <p class="preview" role="note"><b>Preview mode.</b> The vote and sign-up forms are not connected yet. You can try them, but nothing is sent or saved.</p>
         <div class="ideas" id="idea-list">
 
-
-
           <article class="idea" data-idea="travel-agent">
             <div class="snap snap-og">
-              <img src="/assets/apps/og/travel-agent.png" width="1200" height="630" loading="lazy" decoding="async" alt="Travel Agent proposal image: the name, a short line about the idea, and theintelliwise.com/apps/ideas/travel-agent/.">
+              <img src="/assets/apps/concept/travel-agent.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Concept illustration for Travel Agent: a map pin, a sun, a paper plane and a suitcase. Not a screenshot. The app is not built yet.">
             </div>
             <div class="card-body">
-            <div class="row"><span class="tr">Travel · AI planner</span><span class="badge prop">Proposal</span></div>
-            <h3><a class="idea-link" href="/apps/ideas/travel-agent/">Travel Agent</a></h3>
-            <p>It first builds your travel personality from a short profile and an optional quiz. Then it suggests trips and plans that fit you, with a day-by-day timeline.</p>
-            <div class="who"><b>For:</b> people planning a trip, on their own or with friends</div>
-            <div class="acts"><a class="btn small see" href="/apps/ideas/travel-agent/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+              <div class="row"><span class="tr">Travel · AI planner</span><span class="badge prop">Proposal</span></div>
+              <h3><a class="idea-link" href="/apps/ideas/travel-agent/">Travel Agent</a></h3>
+              <p class="pitch">Trip plans that fit how you like to travel.</p>
+              <ul>
+                <li>Starts from a short travel-personality profile</li>
+                <li>Suggests places and food that fit your style</li>
+                <li>A day-by-day plan with budget tracking</li>
+              </ul>
+              <div class="acts"><a class="btn small see" href="/apps/ideas/travel-agent/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
             </div>
           </article>
 
           <article class="idea" data-idea="prompt-gym">
             <div class="snap snap-og">
-              <img src="/assets/apps/og/prompt-gym.png" width="1200" height="630" loading="lazy" decoding="async" alt="Prompt Gym proposal image: the name, a short line about the idea, and theintelliwise.com/apps/ideas/prompt-gym/.">
+              <img src="/assets/apps/concept/prompt-gym.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Concept illustration for Prompt Gym: a speech bubble, a dumbbell, rising bars and a sparkle. Not a screenshot. The app is not built yet.">
             </div>
             <div class="card-body">
-            <div class="row"><span class="tr">AI skills</span><span class="badge prop">Proposal</span></div>
-            <h3><a class="idea-link" href="/apps/ideas/prompt-gym/">Prompt Gym</a></h3>
-            <p>Short daily prompt-writing drills. You write a prompt, run it, and see how it scored against a clear rubric.</p>
-            <div class="who"><b>For:</b> people who use AI tools every day</div>
-            <div class="acts"><a class="btn small see" href="/apps/ideas/prompt-gym/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+              <div class="row"><span class="tr">AI skills</span><span class="badge prop">Proposal</span></div>
+              <h3><a class="idea-link" href="/apps/ideas/prompt-gym/">Prompt Gym</a></h3>
+              <p class="pitch">Short daily drills to get better at writing prompts.</p>
+              <ul>
+                <li>Write a prompt and run it</li>
+                <li>See how it scored against a clear rubric</li>
+                <li>A few minutes a day</li>
+              </ul>
+              <div class="acts"><a class="btn small see" href="/apps/ideas/prompt-gym/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
             </div>
           </article>
 
           <article class="idea" data-idea="rag-debugger">
             <div class="snap snap-og">
-              <img src="/assets/apps/og/rag-debugger.png" width="1200" height="630" loading="lazy" decoding="async" alt="RAG Debugger proposal image: the name, a short line about the idea, and theintelliwise.com/apps/ideas/rag-debugger/.">
+              <img src="/assets/apps/concept/rag-debugger.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Concept illustration for RAG Debugger: a document, a magnifying glass, a bug and a tick. Not a screenshot. The app is not built yet.">
             </div>
             <div class="card-body">
-            <div class="row"><span class="tr">RAG · developer tool</span><span class="badge prop">Proposal</span></div>
-            <h3><a class="idea-link" href="/apps/ideas/rag-debugger/">RAG Debugger</a></h3>
-            <p>Load your documents and a question. See which chunks were found, which were missed, and why the answer went wrong.</p>
-            <div class="who"><b>For:</b> developers building search and RAG apps</div>
-            <div class="acts"><a class="btn small see" href="/apps/ideas/rag-debugger/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+              <div class="row"><span class="tr">RAG · developer tool</span><span class="badge prop">Proposal</span></div>
+              <h3><a class="idea-link" href="/apps/ideas/rag-debugger/">RAG Debugger</a></h3>
+              <p class="pitch">Find out why your document Q&amp;A gave a wrong answer.</p>
+              <ul>
+                <li>Load your documents and a question</li>
+                <li>See which chunks were found and which were missed</li>
+                <li>Understand why the answer went wrong</li>
+              </ul>
+              <div class="acts"><a class="btn small see" href="/apps/ideas/rag-debugger/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
             </div>
           </article>
 
           <article class="idea" data-idea="agent-stepper">
             <div class="snap snap-og">
-              <img src="/assets/apps/og/agent-stepper.png" width="1200" height="630" loading="lazy" decoding="async" alt="Agent Stepper proposal image: the name, a short line about the idea, and theintelliwise.com/apps/ideas/agent-stepper/.">
+              <img src="/assets/apps/concept/agent-stepper.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Concept illustration for Agent Stepper: a play button, a cog, a wrench and a step. Not a screenshot. The app is not built yet.">
             </div>
             <div class="card-body">
-            <div class="row"><span class="tr">Agents · learning tool</span><span class="badge prop">Proposal</span></div>
-            <h3><a class="idea-link" href="/apps/ideas/agent-stepper/">Agent Stepper</a></h3>
-            <p>Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.</p>
-            <div class="who"><b>For:</b> developers learning how agents work</div>
-            <div class="acts"><a class="btn small see" href="/apps/ideas/agent-stepper/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+              <div class="row"><span class="tr">Agents · learning tool</span><span class="badge prop">Proposal</span></div>
+              <h3><a class="idea-link" href="/apps/ideas/agent-stepper/">Agent Stepper</a></h3>
+              <p class="pitch">Watch an AI agent work, one step at a time.</p>
+              <ul>
+                <li>The plan and each tool call</li>
+                <li>The cost of every step</li>
+                <li>Where and why it fails</li>
+              </ul>
+              <div class="acts"><a class="btn small see" href="/apps/ideas/agent-stepper/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
             </div>
           </article>
 
