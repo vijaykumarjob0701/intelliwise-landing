@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps | The Intelliwise</title>
+  <meta name="description" content="Learn tech hands-on. AI first, not AI only. Two apps you can use now, Marginalia and Argus Drive, and new app ideas you can vote on.">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://theintelliwise.com/apps/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/header/header.css">
+  <script src="/assets/header/header.js" defer></script>
+  <meta property="og:title" content="Apps | The Intelliwise">
+  <meta property="og:description" content="Two apps you can use now, and new app ideas you can vote on.">
+  <meta property="og:url" content="https://theintelliwise.com/apps/">
+  <meta property="og:type" content="website">
+  <!-- Google Analytics 4: same property as blogs.theintelliwise.com -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-57ZMP2XQLQ', { content_group: 'apps' });
+  </script>
+  <!-- Backend for ideas, votes and sign-ups (Google Apps Script web app).
+       Leave endpoint empty until it is deployed: the page then runs in preview mode and sends nothing.
+       Setup steps: backend/apps-script/README.md -->
+  <script>window.IW_APPS = { endpoint: "" };</script>
+  <style>
+    :root{
+      --bg:#f6f5f2; --panel:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --rule:rgba(29,29,31,.1);
+      --accent:#2f3f3a; --accent-soft:#e7ebe8; --amber:#b45309; --amber-soft:#fdf0dc;
+      --blue:#2b5fa8; --blue-soft:#e6eefa; --rose:#a3374f; --rose-soft:#f8e7ec; --green:#15803d;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --r:18px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#1d1d1f;--panel:#262628;--ink:#f5f5f7;--muted:#a1a1a6;--rule:rgba(245,245,247,.12);
+        --accent:#d5ddd8;--accent-soft:#2a2f2d;--amber:#f0a45a;--amber-soft:#35291a;
+        --blue:#8db4f0;--blue-soft:#1f2a3a;--rose:#ee93a8;--rose-soft:#38222a;--green:#6fcf97}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+    .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem .8rem;border-radius:8px;z-index:60}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+    /* hero */
+    .hero{padding:clamp(2.2rem,6vw,4.5rem) 0 2rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+    @media(max-width:860px){.hero{grid-template-columns:1fr}}
+    .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+    h1{font-size:clamp(2.1rem,5.8vw,3.4rem);line-height:1.07;letter-spacing:-.04em;margin:.6rem 0 1rem;font-weight:650}
+    h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--amber) 30%,transparent) 62%)}
+    .lead{font-size:1.1rem;color:var(--muted);max-width:34rem;margin:0}
+    .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.15rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--accent);background:transparent;color:var(--accent);font-family:inherit;cursor:pointer;line-height:1.2}
+    .btn.primary{background:var(--accent);color:var(--bg)}
+    .btn.small{padding:.45rem .85rem;font-size:.86rem}
+    .btn:hover{opacity:.88}
+    .btn[disabled]{opacity:.55;cursor:default}
+    .badge{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800;padding:.18rem .5rem;border-radius:999px;white-space:nowrap}
+    .badge.live{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+    .badge.prop{background:var(--amber-soft);color:var(--amber)}
+    .badge.soft{background:var(--accent-soft);color:var(--accent)}
+
+    .steps{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:1.2rem 1.3rem;box-shadow:0 18px 40px -26px rgba(0,0,0,.35);list-style:none;margin:0;display:grid;gap:.9rem;counter-reset:s}
+    .steps li{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:start;counter-increment:s}
+    .steps li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+    .steps b{display:block;letter-spacing:-.01em}
+    .steps span{color:var(--muted);font-size:.92rem}
+
+    /* sections */
+    section{padding:2.4rem 0}
+    .sec-head{margin-bottom:1.3rem}
+    h2{font-size:clamp(1.5rem,3.6vw,2.05rem);letter-spacing:-.03em;line-height:1.15;margin:0}
+    .sec-head p{margin:.4rem 0 0;color:var(--muted);max-width:40rem}
+
+    /* app cards */
+    .apps{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+    @media(max-width:900px){.apps{grid-template-columns:1fr}}
+    .app{display:flex;flex-direction:column;gap:.7rem;background:var(--panel);border:1px solid var(--rule);border-radius:calc(var(--r) + 4px);padding:1.3rem 1.35rem 1.35rem}
+    .app .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .app .kind{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+    .app h3{margin:0;font-size:1.6rem;letter-spacing:-.03em}
+    .app .pitch{margin:0;font-size:1.05rem}
+    .app ul{margin:.2rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem;color:var(--muted);font-size:.95rem}
+    .app li{padding-left:1.5rem;position:relative}
+    .app li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+    .app li b{color:var(--ink);font-weight:650}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+    .plat .chip{background:transparent;border:1px solid var(--rule);color:var(--ink)}
+    .plat .chip.plabel{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+    .plat .chip small{color:var(--muted);font-weight:500;margin-left:.3rem}
+    .chip{font-size:.78rem;padding:.2rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+    .app .foot{margin-top:auto;padding-top:.6rem;display:grid;gap:.7rem}
+    .app .note{margin:0;font-size:.82rem;color:var(--muted);border-left:3px solid var(--rule);padding-left:.7rem}
+    .mock{border:1px solid var(--rule);border-radius:14px;background:var(--bg);overflow:hidden;font-size:.8rem}
+    .mock .bar{display:flex;gap:.3rem;align-items:center;padding:.45rem .7rem;border-bottom:1px solid var(--rule);color:var(--muted);font-family:var(--mono);font-size:.7rem}
+    .mock .bar i{width:.5rem;height:.5rem;border-radius:50%;background:var(--rule)}
+    /* marginalia mock */
+    .m-body{display:grid;grid-template-columns:7.2rem 1fr;min-height:9.5rem}
+    .m-side{border-right:1px solid var(--rule);padding:.6rem;display:grid;gap:.25rem;align-content:start;background:var(--accent-soft)}
+    .m-side b{font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+    .m-side span{padding:.2rem .4rem;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .m-side .on{background:var(--panel);font-weight:650}
+    .m-chat{padding:.7rem .8rem;display:grid;gap:.5rem;align-content:start}
+    .m-q{justify-self:end;background:var(--accent);color:var(--bg);padding:.35rem .65rem;border-radius:12px 12px 2px 12px;max-width:90%}
+    .m-a{background:var(--panel);border:1px solid var(--rule);padding:.45rem .65rem;border-radius:12px 12px 12px 2px;color:var(--muted)}
+    .cite{display:inline-block;font-family:var(--mono);font-size:.68rem;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:0 .35rem;margin-left:.2rem}
+    .shot-real{margin:0;display:flex;justify-content:center;background:var(--accent-soft);border:1px solid var(--rule);border-radius:14px;padding:.8rem .8rem 0;overflow:hidden;max-height:23rem}
+    .shot-real img{width:min(100%,21rem);height:auto;border-radius:12px 12px 0 0;border:1px solid var(--rule);border-bottom:0;display:block}
+    /* argus mock */
+    .a-body{position:relative;height:10.5rem;background:
+      linear-gradient(var(--rule) 1px,transparent 1px) 0 0/2.2rem 2.2rem,
+      linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/2.2rem 2.2rem,var(--accent-soft)}
+    .a-body svg{position:absolute;inset:0;width:100%;height:100%}
+    .a-key{display:flex;flex-wrap:wrap;gap:.3rem .8rem;padding:.45rem .7rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.72rem}
+    .a-key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem;vertical-align:-1px}
+
+    /* ideas */
+    .ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media(max-width:760px){.ideas{grid-template-columns:1fr}}
+    .idea{display:flex;flex-direction:column;gap:.5rem;background:var(--panel);border:1px dashed color-mix(in srgb,var(--amber) 55%,var(--rule));border-radius:var(--r);padding:1.05rem 1.15rem 1.1rem}
+    .idea .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+    .idea .tr{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+    .idea h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
+    .idea p{margin:0;color:var(--muted);font-size:.93rem}
+    .idea .who{font-size:.82rem;color:var(--muted)}
+    .idea .who b{color:var(--ink);font-weight:650}
+    .idea .acts{margin-top:auto;padding-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+    .vote{display:inline-flex;align-items:center;gap:.45rem}
+    .vote .n{font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 .45rem;font-size:.8rem;min-width:1.4rem;text-align:center}
+    .vote[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+    .vote[aria-pressed="true"] .n{background:color-mix(in srgb,var(--bg) 25%,transparent);color:var(--bg)}
+    .idea .stat{font-size:.78rem;color:var(--muted);margin-left:auto}
+
+    /* forms */
+    .forms{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+    @media(max-width:900px){.forms{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:1.25rem 1.3rem}
+    .card h3{margin:0 0 .25rem;font-size:1.25rem;letter-spacing:-.02em}
+    .card > p{margin:0 0 1rem;color:var(--muted);font-size:.95rem}
+    form{display:grid;gap:.85rem}
+    label,.lbl{display:grid;gap:.3rem;font-size:.86rem;font-weight:650}
+    label small{font-weight:400;color:var(--muted)}
+    input[type=text],input[type=email],textarea,select{font:inherit;font-size:.96rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:.6rem .75rem;width:100%}
+    textarea{min-height:5.2rem;resize:vertical}
+    input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+    fieldset{border:0;margin:0;padding:0;display:grid;gap:.45rem}
+    legend{font-size:.86rem;font-weight:650;padding:0;margin-bottom:.35rem}
+    .opt{display:flex;gap:.6rem;align-items:flex-start;font-weight:500;font-size:.92rem;padding:.55rem .7rem;border:1px solid var(--rule);border-radius:10px;cursor:pointer;background:var(--bg)}
+    .opt input{margin-top:.25rem;accent-color:var(--accent)}
+    .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+    .opt span small{display:block;color:var(--muted);font-weight:400}
+    .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .privacy{font-size:.8rem;color:var(--muted);margin:0}
+    details.rm{margin-top:.8rem;font-size:.84rem;color:var(--muted)}
+    details.rm summary{cursor:pointer;width:max-content}
+    details.rm form{margin-top:.6rem;grid-template-columns:1fr auto;align-items:end}
+    @media(max-width:520px){details.rm form{grid-template-columns:1fr}}
+    .msg{margin:0;font-size:.9rem;min-height:1.3em}
+    .msg.ok{color:var(--green)} .msg.err{color:var(--rose)} .msg.info{color:var(--amber)}
+    .preview{display:none;margin:0 0 1.2rem;padding:.7rem 1rem;border-radius:12px;background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);font-size:.9rem}
+    body.stub .preview{display:block}
+
+    footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.88rem;margin-top:1.5rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap}
+    footer a{text-decoration:none;margin-right:1rem}footer a:hover{text-decoration:underline}
+    footer p{margin:0}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+<!-- IW header v3 — canonical: https://theintelliwise.com/assets/header/ -->
+<header class="iw-top" data-iw-site="apps">
+  <div class="iw-wrap iw-bar">
+    <a class="iw-brand" href="https://theintelliwise.com/" aria-label="The Intelliwise home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M14.8 10.8 8.6 16l6.2 5.2"/><path d="M18.6 10.8 13.8 21.2"/><path d="M19.4 10.8 23.6 16l-4.2 5.2"/></g></svg>
+      The Intelliwise
+    </a>
+    <button class="iw-menu-btn" type="button" aria-expanded="false" aria-controls="iw-nav">Menu</button>
+    <nav class="iw-nav" id="iw-nav" aria-label="Main">
+      <a href="https://blogs.theintelliwise.com/">Blogs</a>
+      <a href="https://ai-skills.theintelliwise.com/">AI Skills</a>
+      <a href="https://games.theintelliwise.com/">Games</a>
+      <a href="https://explorer.theintelliwise.com/">Explorer</a>
+      <a href="https://theintelliwise.com/apps/">Apps</a>
+      <a href="https://courses.theintelliwise.com/" class="iw-soon">Courses</a>
+      <a href="https://tools.theintelliwise.com/">Tools</a>
+    </nav>
+  </div>
+</header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Apps · Live now · Ideas next</div>
+          <h1>Apps you can <em>use</em> today. Ideas you can vote for.</h1>
+          <p class="lead">Two apps are built and running. A few more are only ideas right now. Vote for the ones you want, and sign up early so they get built first.</p>
+          <div class="cta">
+            <a class="btn primary" href="#live">See the live apps</a>
+            <a class="btn" href="#ideas">Vote on ideas</a>
+          </div>
+        </div>
+        <ol class="steps" aria-label="How it works">
+          <li><div><b>Try what is live</b><span>Open Marginalia or Argus Drive and see if it helps.</span></div></li>
+          <li><div><b>Vote on an idea</b><span>One vote per idea. No account needed.</span></div></li>
+          <li><div><b>Sign up early</b><span>Leave your email and say if you would use it or pay for it.</span></div></li>
+        </ol>
+      </div>
+
+      <!-- LIVE APPS -->
+      <section id="live" aria-labelledby="live-h">
+        <div class="sec-head"><h2 id="live-h">Live now</h2><p>Both of these are built and open in your browser.</p></div>
+        <div class="apps">
+
+          <article class="app" aria-labelledby="marg-h">
+            <div class="top"><span class="kind">Study · RAG + chat</span><span class="badge live">Live</span></div>
+            <h3 id="marg-h">Marginalia</h3>
+            <p class="pitch">A study partner that reads what you study: YouTube videos and playlists, web pages, PDFs and your own files. It writes summaries, notes, mind maps and quizzes, and answers your questions with a link to the exact page or moment.</p>
+            <div class="mock" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i>&nbsp;marginalia.theintelliwise.com</div>
+              <div class="m-body">
+                <div class="m-side"><b>Files</b><span class="on">notes.pdf</span><span>demo-video.mp4</span><span>paper.docx</span><b>Library</b><span>Saved page</span></div>
+                <div class="m-chat">
+                  <div class="m-q">What is chunk overlap for?</div>
+                  <div class="m-a">It keeps a sentence that sits on a boundary in both chunks, so search can still find it. <span class="cite">notes.pdf p.4</span></div>
+                </div>
+              </div>
+            </div>
+            <ul>
+              <li><b>Study panel on YouTube.</b> Summary, breakdown (study notes), mind map, quiz, a podcast-style story in English, Hinglish or Hindi, and chat. Answers link to the moment in the video.</li>
+              <li><b>Playlists.</b> Ask which video covers a topic, find similar videos, and get course notes, a topic mind map and a quiz across the whole playlist.</li>
+              <li><b>Any web page or PDF.</b> Open the panel on an article, a blog post, docs or a paper. On research papers it adds a paper card: problem, method, results and limits.</li>
+              <li><b>Workspace (RAG + chat).</b> Upload PDFs, Word files, slides, spreadsheets, pictures, audio or video, and ask across them. The sources used for an answer are listed with links into your files, and web search can be added with a switch: Auto, On or Off.</li>
+              <li><b>Library.</b> Press Save and what you studied stays with its results on any device. Unsaved material is deleted after 24 hours.</li>
+            </ul>
+            <div class="foot">
+              <div class="chips plat"><span class="chip plabel">Available as</span><span class="chip">Web workspace</span><span class="chip">Chrome &amp; Firefox extension</span><span class="chip">Study panel on websites</span></div>
+              <p class="note">Answers come from an AI model. Free account. The extension can also use your own OpenRouter key and model.</p>
+              <div class="cta" style="margin:0"><a class="btn primary" href="https://marginalia.theintelliwise.com/" data-track="open_marginalia">Open Marginalia →</a></div>
+            </div>
+          </article>
+
+          <article class="app" aria-labelledby="argus-h">
+            <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
+            <h3 id="argus-h">Argus Drive</h3>
+            <p class="pitch">A mock driving test examiner for Ireland (RSA test). It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
+            <figure class="shot-real">
+              <img src="/assets/apps/argus-route-preview.webp" width="560" height="782" loading="lazy" decoding="async" alt="Argus Drive route screen: a planned practice route on the map with junctions, roundabouts and a hill start marked, the summary 63 min and 14.22 km, and buttons Drive this route, Preview, Another variation, Open in Google Maps / Waze.">
+            </figure>
+            <ul>
+              <li><b>Practice routes, planned for you.</b> Pick a test centre or where you are now, and a length of 30, 45 or 60 minutes. You can avoid toll roads and unpaved roads, and routes never use motorways. For now the test centres on offer are three in Dublin. It builds a loop that covers what the test covers: roundabouts, junctions, hill starts, turnabouts and reversing around a corner. "Another variation" gives a different route from the same place.</li>
+              <li><b>Preview the drive.</b> A pretend car drives the route first, so you see and hear every direction before you go. You can also open the route in Google Maps or Waze.</li>
+              <li><b>Three ways to drive.</b> A mock test with an instructor-style voice, directions to a destination you choose, or a free drive that is marked afterwards.</li>
+              <li><b>Spoken directions</b> while you drive. You choose the voice and how fast it speaks.</li>
+              <li><b>Records your drive.</b> Location and speed only: no video, no sound. The phone app keeps recording with the screen locked.</li>
+              <li><b>Report and replay.</b> Faults graded minor, serious or dangerous under the RSA headings, pinned on a map, with a pass or fail by the RSA rules and a replay of the drive.</li>
+            </ul>
+            <div class="foot">
+              <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">iPhone <small>App Store, Ireland</small></span></div>
+              <div class="chips"><span class="chip">Built for Ireland's RSA test</span><span class="chip">Dublin test centres for now</span><span class="chip">Free</span></div>
+              <p class="note">Practice only. The routes are planned from open map data and are not official RSA test routes. It does not replace a driving instructor.</p>
+              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive in browser →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">Get the iPhone app on the App Store ↗</a></div>
+              <p class="note" style="border:0;padding:0">iPhone app available in Ireland.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- IDEAS -->
+      <section id="ideas" aria-labelledby="ideas-h">
+        <div class="sec-head">
+          <h2 id="ideas-h">What should be built next?</h2>
+          <p>These are proposals, not products. Vote for the ones you would use. If you really want one, sign up early. The ideas with the most votes and sign-ups get looked at first.</p>
+        </div>
+        <p class="preview" role="note"><b>Preview mode.</b> The vote and sign-up forms are not connected yet. You can try them, but nothing is sent or saved.</p>
+        <div class="ideas" id="idea-list">
+
+
+
+          <article class="idea" data-idea="prompt-gym">
+            <div class="row"><span class="tr">AI skills</span><span class="badge prop">Proposal</span></div>
+            <h3>Prompt Gym</h3>
+            <p>Short daily prompt-writing drills. You write a prompt, run it, and see how it scored against a clear rubric.</p>
+            <div class="who"><b>For:</b> people who use AI tools every day</div>
+            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+          </article>
+
+          <article class="idea" data-idea="rag-debugger">
+            <div class="row"><span class="tr">RAG · developer tool</span><span class="badge prop">Proposal</span></div>
+            <h3>RAG Debugger</h3>
+            <p>Load your documents and a question. See which chunks were found, which were missed, and why the answer went wrong.</p>
+            <div class="who"><b>For:</b> developers building search and RAG apps</div>
+            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+          </article>
+
+          <article class="idea" data-idea="agent-stepper">
+            <div class="row"><span class="tr">Agents · learning tool</span><span class="badge prop">Proposal</span></div>
+            <h3>Agent Stepper</h3>
+            <p>Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.</p>
+            <div class="who"><b>For:</b> developers learning how agents work</div>
+            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+          </article>
+
+          <article class="idea" data-idea="travel-agent">
+            <div class="row"><span class="tr">Travel · AI planner</span><span class="badge prop">Proposal</span></div>
+            <h3>Travel Agent</h3>
+            <p>It first builds your travel personality from a short profile and an optional quiz. Then it suggests trips and plans that fit you, with a day-by-day timeline.</p>
+            <div class="who"><b>For:</b> people planning a trip, on their own or with friends</div>
+            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- FORMS -->
+      <section id="join" aria-labelledby="join-h">
+        <div class="sec-head"><h2 id="join-h">Join in</h2><p>Sign up early if you would use an idea, or suggest a new one.</p></div>
+        <div class="forms">
+
+          <div class="card" id="signup-card">
+            <h3>Sign up early</h3>
+            <p>It is not a payment, and you can change your mind. It only tells us what is worth building.</p>
+            <form id="signup-form" novalidate>
+              <label>Which idea?
+                <select id="su-idea" name="ideaId" required></select>
+              </label>
+              <label>Email
+                <input id="su-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required placeholder="you@example.com">
+              </label>
+              <fieldset>
+                <legend>How keen are you? <small style="font-weight:400;color:var(--muted)">(optional)</small></legend>
+                <label class="opt"><input type="radio" name="level" value="would_use"><span>I would use it<small>Tell me when it is ready.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="would_pay"><span>I would pay for it<small>A real signal. No payment now.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="keep_me_posted" checked><span>Just keep me posted<small>I am curious.</small></span></label>
+              </fieldset>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn primary" type="submit">Count me in</button>
+              <p class="msg" id="su-msg" role="status" aria-live="polite"></p>
+              <p class="privacy">Your email is only used to tell you about the idea you picked. It is kept in a private sheet, never shared or sold, and not used for anything else.</p>
+            </form>
+            <details class="rm">
+              <summary>Remove my email</summary>
+              <form id="rm-form" novalidate>
+                <label>Your email<input id="rm-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+                <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <button class="btn small" type="submit">Remove</button>
+                <p class="msg" id="rm-msg" role="status" aria-live="polite" style="grid-column:1/-1"></p>
+              </form>
+            </details>
+          </div>
+
+          <div class="card" id="suggest-card">
+            <h3>Suggest an idea</h3>
+            <p>Got a better one? Tell us what it should do. New ideas are checked first, then added to the list above.</p>
+            <form id="idea-form" novalidate>
+              <label>Name your idea
+                <input id="id-title" name="title" type="text" maxlength="80" required placeholder="e.g. SQL Gym">
+              </label>
+              <label>What should it do?
+                <textarea id="id-pitch" name="pitch" maxlength="300" required placeholder="Who is it for, and what problem does it solve?"></textarea>
+              </label>
+              <label>Email <small>(optional, only if you want to hear back)</small>
+                <input id="id-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">
+              </label>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn primary" type="submit">Send my idea</button>
+              <p class="msg" id="id-msg" role="status" aria-live="polite"></p>
+              <p class="privacy">If you add an email, it is used only to reply about this idea. Please do not put personal details in the idea itself.</p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><a href="https://blogs.theintelliwise.com/">Blogs</a><a href="https://ai-skills.theintelliwise.com/">AI Skills</a><a href="https://games.theintelliwise.com/">Games</a><a href="https://explorer.theintelliwise.com/">Explorer</a><a href="https://theintelliwise.com/apps/">Apps</a><a href="https://courses.theintelliwise.com/">Courses</a><a href="https://tools.theintelliwise.com/">Tools</a></div>
+      <p>Learn tech hands-on. AI first, not AI only.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var cfg = window.IW_APPS || {};
+    var endpoint = cfg.endpoint || "";
+    // Local testing only: http://localhost:8000/apps/?api=http://localhost:8787/exec
+    if (!endpoint && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      endpoint = new URLSearchParams(location.search).get("api") || "";
+    }
+    var stub = !endpoint;
+    if (stub) document.body.classList.add("stub");
+    var loadedAt = Date.now();
+
+    function $(s, r) { return (r || document).querySelector(s); }
+    function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+    function track(name, params) { try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {} }
+
+    // ---- this browser: an id, and the ideas it has voted for ----
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    var browserId = store.get("iw_apps_browser");
+    if (!browserId) {
+      browserId = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+      store.set("iw_apps_browser", browserId);
+    }
+    var voted = {};
+    try { voted = JSON.parse(store.get("iw_apps_voted") || "{}") || {}; } catch (e) { voted = {}; }
+    var previewVotes = {};          // preview mode only: never shown as a count
+
+    // ---- talking to the backend ----
+    function call(payload) {
+      payload.browser = browserId;
+      payload.elapsed = Date.now() - loadedAt;
+      // text/plain keeps this a "simple" request, so the browser sends no CORS preflight (Apps Script cannot answer one).
+      return fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); });
+    }
+    function say(el, text, kind) { el.textContent = text; el.className = "msg " + (kind || ""); }
+    var ERR = { bad_email: "That email does not look right.", too_short: "Please add a little more detail.", slow_down: "Too many tries. Please wait a minute.",
+                busy: "The server is busy. Please try again.", bad_request: "Something went wrong. Please reload the page." };
+    function errText(res) { return (res && ERR[res.error]) || "Could not save that. Please try again in a minute."; }
+    var PREVIEW_TEXT = "Preview only: this form is not connected yet, so nothing was sent.";
+
+    // ---- idea cards ----
+    function card(id) { return $('.idea[data-idea="' + id + '"]'); }
+    function paintCard(el, counts) {
+      var id = el.getAttribute("data-idea"), btn = $("[data-vote]", el), n = $(".n", btn), stat = $("[data-stat]", el);
+      var isVoted = !!voted[id] || !!previewVotes[id];
+      btn.setAttribute("aria-pressed", isVoted ? "true" : "false");
+      $(".lbl-t", btn).textContent = isVoted ? "✓ Voted" : "▲ Vote";
+      if (counts && counts[id]) {
+        n.hidden = false; n.textContent = counts[id].votes;
+        stat.textContent = counts[id].signups + (counts[id].signups === 1 ? " early sign-up" : " early sign-ups");
+      } else { n.hidden = true; stat.textContent = ""; }
+    }
+    var lastCounts = null;
+    function paintAll(counts) { if (counts) lastCounts = counts; $$(".idea").forEach(function (el) { paintCard(el, lastCounts); }); }
+
+    function addVisitorIdeas(list) {
+      var box = $("#idea-list");
+      (list || []).forEach(function (i) {
+        if (!/^[A-Za-z0-9_-]{1,48}$/.test(i.id) || card(i.id)) return;
+        var a = document.createElement("article"); a.className = "idea"; a.setAttribute("data-idea", i.id);
+        a.innerHTML = '<div class="row"><span class="tr">From a visitor</span><span class="badge prop">Proposal</span></div><h3></h3><p></p>' +
+          '<div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>';
+        $("h3", a).textContent = i.title; $("p", a).textContent = i.pitch;
+        box.appendChild(a);
+      });
+      fillSelect();
+    }
+
+    function fillSelect() {
+      var sel = $("#su-idea"), keep = sel.value;
+      sel.innerHTML = "";
+      $$(".idea").forEach(function (el) {
+        var o = document.createElement("option"); o.value = el.getAttribute("data-idea"); o.textContent = $("h3", el).textContent; sel.appendChild(o);
+      });
+      var any = document.createElement("option"); any.value = "any"; any.textContent = "Any new app from The Intelliwise"; sel.appendChild(any);
+      if (keep) sel.value = keep;
+    }
+
+    function load() {
+      if (stub) return;
+      fetch(endpoint + (endpoint.indexOf("?") < 0 ? "?" : "&") + "action=ideas")
+        .then(function (r) { return r.json(); })
+        .then(function (res) { if (res && res.ok) { addVisitorIdeas(res.ideas); paintAll(res.counts); sortByVotes(res.counts); } })
+        .catch(function () { /* no counts: the cards still work */ });
+    }
+    function sortByVotes(counts) {
+      var box = $("#idea-list"), els = $$(".idea", box);
+      var total = 0; els.forEach(function (e) { var c = counts[e.getAttribute("data-idea")]; if (c) total += c.votes + c.signups; });
+      if (!total) return;                                  // all zero: keep the starting order
+      els.map(function (e, i) { var c = counts[e.getAttribute("data-idea")] || { votes: 0, signups: 0 }; return { e: e, i: i, s: c.votes + c.signups }; })
+         .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
+         .forEach(function (x) { box.appendChild(x.e); });
+    }
+
+    document.addEventListener("click", function (ev) {
+      var vbtn = ev.target.closest && ev.target.closest("[data-vote]");
+      if (vbtn) {
+        var el = vbtn.closest(".idea"), id = el.getAttribute("data-idea");
+        if (voted[id] || previewVotes[id]) return;                    // one vote per idea per browser
+        if (stub) { previewVotes[id] = true; paintCard(el, null); toast(PREVIEW_TEXT); return; }
+        vbtn.disabled = true;
+        call({ action: "vote", ideaId: id }).then(function (res) {
+          if (res && res.ok) { voted[id] = 1; store.set("iw_apps_voted", JSON.stringify(voted)); track("idea_vote", { idea_id: id }); paintAll(res.counts); }
+          else toast(errText(res));
+        }).catch(function () { toast(errText()); }).then(function () { vbtn.disabled = false; });
+        return;
+      }
+      var sbtn = ev.target.closest && ev.target.closest("[data-signup]");
+      if (sbtn) {
+        $("#su-idea").value = sbtn.closest(".idea").getAttribute("data-idea");
+        $("#signup-card").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () { $("#su-email").focus({ preventScroll: true }); }, 350);
+      }
+    });
+
+    // ---- toast for votes (a small live region under the ideas) ----
+    var toastEl = document.createElement("p");
+    toastEl.className = "msg"; toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite");
+    $("#idea-list").insertAdjacentElement("afterend", toastEl);
+    var toastTimer;
+    function toast(t) { say(toastEl, t, "info"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.textContent = ""; }, 6000); }
+
+    // ---- forms ----
+    function formData(form) { var o = {}; $$("input,textarea,select", form).forEach(function (f) { if (f.type === "radio" && !f.checked) return; if (f.name) o[f.name] = f.value; }); return o; }
+    function wire(id, msgId, build, after) {
+      $(id).addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var form = ev.currentTarget, msg = $(msgId), btn = $("button[type=submit]", form), d = formData(form);
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        if (stub) { say(msg, PREVIEW_TEXT, "info"); return; }
+        btn.disabled = true; say(msg, "Sending…", "info");
+        call(build(d)).then(function (res) {
+          if (res && res.ok) { after(res, form, msg, d); } else say(msg, errText(res), "err");
+        }).catch(function () { say(msg, errText(), "err"); }).then(function () { btn.disabled = false; });
+      });
+    }
+    wire("#signup-form", "#su-msg",
+      function (d) { return { action: "signup", ideaId: d.ideaId, email: d.email, level: d.level || "keep_me_posted", website: d.website }; },
+      function (res, form, msg, d) {
+        track("idea_signup", { idea_id: d.ideaId, level: d.level || "keep_me_posted" });
+        say(msg, "You are on the list. Thank you.", "ok"); form.reset(); $("#su-idea").value = d.ideaId; paintAll(res.counts);
+      });
+    wire("#idea-form", "#id-msg",
+      function (d) { return { action: "submit", title: d.title, pitch: d.pitch, email: d.email, website: d.website }; },
+      function (res, form, msg) { track("idea_submit"); say(msg, "Thank you. Your idea is saved and will show here after a quick check.", "ok"); form.reset(); });
+    wire("#rm-form", "#rm-msg",
+      function (d) { return { action: "remove", email: d.email, website: d.website }; },
+      function (res, form, msg) { say(msg, "Done. Your email is removed from the sign-up list.", "ok"); form.reset(); });
+
+    fillSelect(); paintAll(null); load();
+  })();
+  </script>
+  <!-- Marginalia study panel (summary, mind map, quiz, chat): https://marginalia.theintelliwise.com -->
+  <script src="https://marginalia.theintelliwise.com/sdk/marginalia.js" defer></script>
+</body>
+</html>

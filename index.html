@@ -143,6 +143,17 @@
     ul.ticks li{padding-left:1.6rem;position:relative;color:var(--muted)}
     ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
 
+
+    /* apps teaser */
+    .apps-teaser{display:grid;grid-template-columns:1.1fr 1fr;gap:1.4rem;align-items:center;background:var(--panel);border:1px solid var(--rule);border-radius:calc(var(--r) + 6px);padding:clamp(1.3rem,3.5vw,2.1rem)}
+    @media(max-width:760px){.apps-teaser{grid-template-columns:1fr}}
+    .apps-teaser p{margin:.6rem 0 0;color:var(--muted)}
+    .apps-teaser .two{display:grid;gap:.6rem}
+    .apps-teaser .two a{display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-decoration:none;border:1px solid var(--rule);border-radius:12px;padding:.7rem .9rem;background:var(--bg)}
+    .apps-teaser .two a:hover{border-color:var(--accent)}
+    .apps-teaser .two b{display:block;letter-spacing:-.01em}
+    .apps-teaser .two span{color:var(--muted);font-size:.88rem}
+
     /* posts */
     .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
     @media(max-width:700px){.posts{grid-template-columns:1fr}}
@@ -184,7 +195,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-<!-- IW header v2 — canonical: https://theintelliwise.com/assets/header/ -->
+<!-- IW header v3 — canonical: https://theintelliwise.com/assets/header/ -->
 <header class="iw-top" data-iw-site="home">
   <div class="iw-wrap iw-bar">
     <a class="iw-brand" href="https://theintelliwise.com/" aria-label="The Intelliwise home">
@@ -197,6 +208,7 @@
       <a href="https://ai-skills.theintelliwise.com/">AI Skills</a>
       <a href="https://games.theintelliwise.com/">Games</a>
       <a href="https://explorer.theintelliwise.com/">Explorer</a>
+      <a href="https://theintelliwise.com/apps/">Apps</a>
       <a href="https://courses.theintelliwise.com/" class="iw-soon">Courses</a>
       <a href="https://tools.theintelliwise.com/">Tools</a>
     </nav>
@@ -316,6 +328,22 @@
         </div>
       </section>
 
+      <!-- 4b. APPS -->
+      <section id="apps" aria-labelledby="apps-h">
+        <div class="apps-teaser">
+          <div>
+            <span class="badge free">New</span>
+            <h2 id="apps-h" style="margin-top:.7rem">Apps</h2>
+            <p>Two apps are live. Vote on what should be built next, and sign up early for the ones you want.</p>
+            <div class="cta"><a class="btn primary" href="/apps/">See the apps</a><a class="btn ghost" href="/apps/#ideas">Vote on ideas</a></div>
+          </div>
+          <div class="two">
+            <a href="https://marginalia.theintelliwise.com/"><div><b>Marginalia</b><span>Summary, notes, mind map, quiz and chat over videos, pages and your files.</span></div><span class="badge free">Live</span></a>
+            <a href="https://argus.theintelliwise.com/"><div><b>Argus Drive</b><span>Mock driving test routes and reports for Ireland's RSA test. Dublin test centres for now. Web and iPhone.</span></div><span class="badge free">Live</span></a>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. LATEST POSTS -->
       <section id="blogs" aria-labelledby="posts-h">
         <div class="sec-head"><div><h2 id="posts-h">Latest on the blog</h2></div><a class="more" href="https://blogs.theintelliwise.com/">All 38 posts →</a></div>
@@ -349,7 +377,7 @@
 
   <footer>
     <div class="wrap">
-      <div><a href="https://blogs.theintelliwise.com/">Blogs</a><a href="https://ai-skills.theintelliwise.com/">AI Skills</a><a href="https://games.theintelliwise.com/">Games</a><a href="https://explorer.theintelliwise.com/">Explorer</a><a href="https://courses.theintelliwise.com/">Courses</a><a href="https://tools.theintelliwise.com/">Tools</a></div>
+      <div><a href="https://blogs.theintelliwise.com/">Blogs</a><a href="https://ai-skills.theintelliwise.com/">AI Skills</a><a href="https://games.theintelliwise.com/">Games</a><a href="https://explorer.theintelliwise.com/">Explorer</a><a href="https://theintelliwise.com/apps/">Apps</a><a href="https://courses.theintelliwise.com/">Courses</a><a href="https://tools.theintelliwise.com/">Tools</a></div>
     </div>
   </footer>
 

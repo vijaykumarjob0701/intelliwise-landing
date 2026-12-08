@@ -4,3 +4,4 @@
 exclude:
   - assets/header/README.md
   - README.md
+  - backend
