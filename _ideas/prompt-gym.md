@@ -24,7 +24,7 @@ scenario_intro: Here is how a daily drill could feel.
 scenario:
   - You open today's drill. The task is to ask AI to turn rough meeting notes into a short list of actions.
   - You write a prompt and run it. The answer is okay, but it misses who owns each action.
-  - The rubric shows your score and points out the gap. The tip says to say what each action line should include.
+  - The rubric shows your score and points out the gap. The tip suggests saying what each action line should include.
   - You add that to your prompt and run it again. The new answer is closer to what you wanted, and you can see why.
 v1:
   - A set of short daily drills, grouped by topic
