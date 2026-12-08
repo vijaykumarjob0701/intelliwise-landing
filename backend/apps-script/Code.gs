@@ -19,7 +19,9 @@ var SEED_IDEAS = [
   { id: 'travel-agent',    title: 'Travel Agent',    pitch: 'It first builds your travel personality from a short profile and an optional quiz. Then it suggests trips and plans that fit you, with a day-by-day timeline.' }
 ];
 
-var LEVELS = ['would_use', 'would_pay', 'keep_me_posted'];
+var LEVELS = ['would_use', 'would_use_regularly', 'keep_me_posted'];
+// Old name from before the "I'd use it regularly" wording. Accepted and stored as the new name.
+var LEVEL_ALIASES = { would_pay: 'would_use_regularly' };
 var SHEETS = {
   Ideas:   ['id', 'title', 'pitch', 'status', 'source', 'submitted_at', 'contact'],
   Votes:   ['time', 'idea_id', 'browser'],
@@ -115,7 +117,8 @@ function submitIdea(b) {
 function signup(b) {
   var email = clean(b.email, 120).toLowerCase();
   var ideaId = cleanId(b.ideaId) || 'any';
-  var level = LEVELS.indexOf(b.level) >= 0 ? b.level : 'keep_me_posted';
+  var wanted = LEVEL_ALIASES[b.level] || b.level;
+  var level = LEVELS.indexOf(wanted) >= 0 ? wanted : 'keep_me_posted';
   if (!validEmail(email)) return { ok: false, error: 'bad_email' };
   if (ideaId !== 'any' && !ideaExists(ideaId)) return { ok: false, error: 'bad_request' };
   var sh = sheet('Signups');

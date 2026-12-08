@@ -133,6 +133,9 @@
     .idea p{margin:0;color:var(--muted);font-size:.93rem}
     .idea .who{font-size:.82rem;color:var(--muted)}
     .idea .who b{color:var(--ink);font-weight:650}
+    .idea h3 a.idea-link{text-decoration:none}
+    .idea h3 a.idea-link:hover{text-decoration:underline}
+    .idea .see{border-style:dashed}
     .idea .acts{margin-top:auto;padding-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
     .vote{display:inline-flex;align-items:center;gap:.45rem}
     .vote .n{font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 .45rem;font-size:.8rem;min-width:1.4rem;text-align:center}
@@ -214,7 +217,7 @@
         <ol class="steps" aria-label="How it works">
           <li><div><b>Try what is live</b><span>Open Marginalia or Argus Drive and see if it helps.</span></div></li>
           <li><div><b>Vote on an idea</b><span>One vote per idea. No account needed.</span></div></li>
-          <li><div><b>Sign up early</b><span>Leave your email and say if you would use it or pay for it.</span></div></li>
+          <li><div><b>Sign up early</b><span>Leave your email and say how much you would use it.</span></div></li>
         </ol>
       </div>
 
@@ -291,34 +294,34 @@
 
           <article class="idea" data-idea="prompt-gym">
             <div class="row"><span class="tr">AI skills</span><span class="badge prop">Proposal</span></div>
-            <h3>Prompt Gym</h3>
+            <h3><a class="idea-link" href="/apps/ideas/prompt-gym/">Prompt Gym</a></h3>
             <p>Short daily prompt-writing drills. You write a prompt, run it, and see how it scored against a clear rubric.</p>
             <div class="who"><b>For:</b> people who use AI tools every day</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+            <div class="acts"><a class="btn small see" href="/apps/ideas/prompt-gym/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
           </article>
 
           <article class="idea" data-idea="rag-debugger">
             <div class="row"><span class="tr">RAG · developer tool</span><span class="badge prop">Proposal</span></div>
-            <h3>RAG Debugger</h3>
+            <h3><a class="idea-link" href="/apps/ideas/rag-debugger/">RAG Debugger</a></h3>
             <p>Load your documents and a question. See which chunks were found, which were missed, and why the answer went wrong.</p>
             <div class="who"><b>For:</b> developers building search and RAG apps</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+            <div class="acts"><a class="btn small see" href="/apps/ideas/rag-debugger/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
           </article>
 
           <article class="idea" data-idea="agent-stepper">
             <div class="row"><span class="tr">Agents · learning tool</span><span class="badge prop">Proposal</span></div>
-            <h3>Agent Stepper</h3>
+            <h3><a class="idea-link" href="/apps/ideas/agent-stepper/">Agent Stepper</a></h3>
             <p>Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.</p>
             <div class="who"><b>For:</b> developers learning how agents work</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+            <div class="acts"><a class="btn small see" href="/apps/ideas/agent-stepper/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
           </article>
 
           <article class="idea" data-idea="travel-agent">
             <div class="row"><span class="tr">Travel · AI planner</span><span class="badge prop">Proposal</span></div>
-            <h3>Travel Agent</h3>
+            <h3><a class="idea-link" href="/apps/ideas/travel-agent/">Travel Agent</a></h3>
             <p>It first builds your travel personality from a short profile and an optional quiz. Then it suggests trips and plans that fit you, with a day-by-day timeline.</p>
             <div class="who"><b>For:</b> people planning a trip, on their own or with friends</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+            <div class="acts"><a class="btn small see" href="/apps/ideas/travel-agent/">See the idea <span aria-hidden="true">→</span></a><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
           </article>
 
         </div>
@@ -331,7 +334,7 @@
 
           <div class="card" id="signup-card">
             <h3>Sign up early</h3>
-            <p>It is not a payment, and you can change your mind. It only tells us what is worth building.</p>
+            <p>It will be free. Signing up is only a way to tell us what is worth building.</p>
             <form id="signup-form" novalidate>
               <label>Which idea?
                 <select id="su-idea" name="ideaId" required></select>
@@ -342,7 +345,7 @@
               <fieldset>
                 <legend>How keen are you? <small style="font-weight:400;color:var(--muted)">(optional)</small></legend>
                 <label class="opt"><input type="radio" name="level" value="would_use"><span>I would use it<small>Tell me when it is ready.</small></span></label>
-                <label class="opt"><input type="radio" name="level" value="would_pay"><span>I would pay for it<small>A real signal. No payment now.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="would_use_regularly"><span>I'd use it regularly<small>A strong signal that it is worth building.</small></span></label>
                 <label class="opt"><input type="radio" name="level" value="keep_me_posted" checked><span>Just keep me posted<small>I am curious.</small></span></label>
               </fieldset>
               <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

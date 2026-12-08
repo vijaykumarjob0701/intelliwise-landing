@@ -5,3 +5,17 @@ exclude:
   - assets/header/README.md
   - README.md
   - backend
+
+# Idea pages: one Markdown file per proposal in _ideas/, all rendered by _layouts/idea.html.
+# Output is /apps/ideas/<id>/ where <id> is the file name (matches the backend idea id).
+collections:
+  ideas:
+    output: true
+    permalink: /apps/ideas/:name/
+defaults:
+  - scope:
+      path: ""
+      type: ideas
+    values:
+      layout: idea
+url: https://theintelliwise.com

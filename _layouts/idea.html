@@ -1,0 +1,182 @@
+---
+---
+{%- assign idea_id = page.idea_id -%}
+{%- assign page_url = page.url | prepend: site.url -%}
+{%- assign og_path = page.og_image | default: "" -%}
+{%- if og_path == "" -%}{%- assign og_path = "/assets/apps/og/" | append: idea_id | append: ".png" -%}{%- endif -%}
+{%- assign og_image = og_path | prepend: site.url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}: app idea | The Intelliwise</title>
+  <meta name="description" content="{{ page.meta_description | escape }}">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="{{ page_url }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/header/header.css">
+  <link rel="stylesheet" href="/assets/apps/ideas.css">
+  <script src="/assets/header/header.js" defer></script>
+  <script src="/assets/apps/ideas.js" defer></script>
+  <meta property="og:site_name" content="The Intelliwise">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }}: app idea from The Intelliwise">
+  <meta property="og:description" content="{{ page.meta_description | escape }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.og_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}: app idea from The Intelliwise">
+  <meta name="twitter:description" content="{{ page.meta_description | escape }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ page.og_alt | escape }}">
+  <!-- Google Analytics 4: same property as the Apps page. content_group "apps", plus the idea id. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-57ZMP2XQLQ', { content_group: 'apps', idea_id: {{ idea_id | jsonify }} });
+  </script>
+  <!-- Backend for ideas, votes and sign-ups (Google Apps Script web app). Same setting as apps/index.html.
+       Leave endpoint empty until it is deployed: the page then runs in preview mode and sends nothing. -->
+  <script>window.IW_APPS = { endpoint: "" };</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include iw-header.html %}
+
+  <main id="main" data-idea-page="{{ idea_id | escape }}">
+    <div class="wrap">
+
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps/">Apps</a> <span aria-hidden="true">›</span> <a href="/apps/#ideas">Ideas</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ page.title | escape }}</span></nav>
+
+      <!-- HERO -->
+      <section class="ihero" aria-labelledby="idea-h">
+        <div>
+          <div class="row"><span class="tr">{{ page.kind | escape }}</span><span class="badge prop">Proposal</span></div>
+          <h1 id="idea-h">{{ page.title | escape }}</h1>
+          <p class="lead">{{ page.promise | escape }}</p>
+          <div class="cta">
+            <button class="btn primary vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote for this idea</span><span class="n" hidden></span></button>
+            <a class="btn" href="#signup">Sign up early</a>
+          </div>
+          <p class="msg" id="vote-msg" role="status" aria-live="polite"></p>
+          <p class="hero-note">{{ page.hero_note | escape }} <span data-signups></span></p>
+        </div>
+        <div class="share-card" aria-labelledby="share-h">
+          <b id="share-h">Share this idea</b>
+          <p>Know someone who would use it? Send them this page.</p>
+          <div class="share-btns">
+            <button class="btn small" type="button" data-copy-link>Copy link</button>
+            <a class="btn small" data-share="x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Share on X</a>
+            <a class="btn small" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">Share on LinkedIn</a>
+          </div>
+          <p class="msg" data-copy-msg role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <p class="preview" role="note"><b>Preview mode.</b> The vote and sign-up forms are not connected yet. You can try them, but nothing is sent or saved.</p>
+
+      <!-- PROBLEM + WHO -->
+      <section class="two" aria-labelledby="problem-h">
+        <div class="panel">
+          <h2 id="problem-h">The problem it solves</h2>
+          {% for p in page.problem %}<p>{{ p | escape }}</p>{% endfor %}
+        </div>
+        <div class="panel">
+          <h2 id="who-h">Who it is for</h2>
+          <ul class="ticks">{% for w in page.who %}<li>{{ w | escape }}</li>{% endfor %}</ul>
+        </div>
+      </section>
+
+      <!-- CAPABILITIES -->
+      <section aria-labelledby="can-h">
+        <div class="sec-head"><h2 id="can-h">What you could do with it</h2></div>
+        <ol class="caps">{% for c in page.can_do %}<li>{{ c | escape }}</li>{% endfor %}</ol>
+      </section>
+
+      <!-- SCENARIO -->
+      <section aria-labelledby="feel-h">
+        <div class="sec-head"><h2 id="feel-h">How it would feel to use</h2>{% if page.scenario_intro %}<p>{{ page.scenario_intro | escape }}</p>{% endif %}</div>
+        <ol class="story">{% for s in page.scenario %}<li>{{ s | escape }}</li>{% endfor %}</ol>
+      </section>
+
+      <!-- SCOPE -->
+      <section aria-labelledby="scope-h">
+        <div class="sec-head"><h2 id="scope-h">What comes first, and what comes later</h2><p>This is a plan, not a promise. It can change based on your votes and feedback.</p></div>
+        <div class="two">
+          <div class="panel scope"><h3><span class="badge soft">First version</span></h3><ul class="ticks">{% for s in page.v1 %}<li>{{ s | escape }}</li>{% endfor %}</ul></div>
+          <div class="panel scope later"><h3><span class="badge later">Later</span></h3><ul class="ticks">{% for s in page.later %}<li>{{ s | escape }}</li>{% endfor %}</ul></div>
+        </div>
+      </section>
+
+      <!-- EARLY SIGN-UP -->
+      <section id="signup" aria-labelledby="early-h">
+        <div class="two join">
+          <div>
+            <h2 id="early-h">What early sign-up gets you</h2>
+            <ul class="ticks">{% for e in page.early %}<li>{{ e | escape }}</li>{% endfor %}</ul>
+            <p class="muted small-t">Signing up is only a way to tell us what is worth building.</p>
+          </div>
+          <div class="card">
+            <h3>Sign up early for {{ page.title | escape }}</h3>
+            <form id="idea-signup-form" novalidate>
+              <label>Email
+                <input id="idea-su-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required placeholder="you@example.com">
+              </label>
+              <fieldset>
+                <legend>How keen are you? <small style="font-weight:400;color:var(--muted)">(optional)</small></legend>
+                <label class="opt"><input type="radio" name="level" value="would_use"><span>I would use it<small>Tell me when it is ready.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="would_use_regularly"><span>I'd use it regularly<small>A strong signal that it is worth building.</small></span></label>
+                <label class="opt"><input type="radio" name="level" value="keep_me_posted" checked><span>Just keep me posted<small>I am curious.</small></span></label>
+              </fieldset>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn primary" type="submit">Count me in</button>
+              <p class="msg" id="idea-su-msg" role="status" aria-live="polite"></p>
+              <p class="privacy">Your email is only used to tell you about this idea. It is kept in a private sheet, never shared or sold, and not used for anything else.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-h">
+        <div class="sec-head"><h2 id="faq-h">Questions</h2></div>
+        <div class="faq">
+          {% for f in page.faq %}<details><summary>{{ f.q | escape }}</summary><p>{{ f.a | escape }}</p></details>{% endfor %}
+        </div>
+      </section>
+
+      <!-- OTHER PROPOSALS -->
+      <section aria-labelledby="other-h">
+        <div class="sec-head"><h2 id="other-h">Other proposals</h2></div>
+        <div class="others">
+          {% for o in site.ideas %}{% if o.idea_id != idea_id %}
+          <a class="other" href="{{ o.url | prepend: site.baseurl }}">
+            <span class="tr">{{ o.kind | escape }}</span>
+            <b>{{ o.title | escape }}</b>
+            <span class="op">{{ o.promise | escape }}</span>
+            <span class="go">See the idea →</span>
+          </a>{% endif %}{% endfor %}
+        </div>
+        <p class="back"><a href="/apps/#ideas">← All apps and ideas</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><a href="https://blogs.theintelliwise.com/">Blogs</a><a href="https://ai-skills.theintelliwise.com/">AI Skills</a><a href="https://games.theintelliwise.com/">Games</a><a href="https://explorer.theintelliwise.com/">Explorer</a><a href="https://theintelliwise.com/apps/">Apps</a><a href="https://courses.theintelliwise.com/">Courses</a><a href="https://tools.theintelliwise.com/">Tools</a></div>
+      <p>Learn tech hands-on. AI first, not AI only.</p>
+    </div>
+  </footer>
+</body>
+</html>
