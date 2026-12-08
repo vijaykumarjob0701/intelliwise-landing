@@ -113,6 +113,8 @@
     .m-q{justify-self:end;background:var(--accent);color:var(--bg);padding:.35rem .65rem;border-radius:12px 12px 2px 12px;max-width:90%}
     .m-a{background:var(--panel);border:1px solid var(--rule);padding:.45rem .65rem;border-radius:12px 12px 12px 2px;color:var(--muted)}
     .cite{display:inline-block;font-family:var(--mono);font-size:.68rem;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:0 .35rem;margin-left:.2rem}
+    .shot-real{margin:0;display:flex;justify-content:center;background:var(--accent-soft);border:1px solid var(--rule);border-radius:14px;padding:.8rem .8rem 0;overflow:hidden;max-height:23rem}
+    .shot-real img{width:min(100%,21rem);height:auto;border-radius:12px 12px 0 0;border:1px solid var(--rule);border-bottom:0;display:block}
     /* argus mock */
     .a-body{position:relative;height:10.5rem;background:
       linear-gradient(var(--rule) 1px,transparent 1px) 0 0/2.2rem 2.2rem,
@@ -251,35 +253,24 @@
           <article class="app" aria-labelledby="argus-h">
             <div class="top"><span class="kind">Driving · practice</span><span class="badge live">Live</span></div>
             <h3 id="argus-h">Argus Drive</h3>
-            <p class="pitch">A mock driving test examiner for Dublin. It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
-            <div class="mock" aria-hidden="true">
-              <div class="bar"><i></i><i></i><i></i>&nbsp;argus.theintelliwise.com</div>
-              <div class="a-body">
-                <svg viewBox="0 0 400 168" preserveAspectRatio="none">
-                  <path d="M24 140 L24 96 Q24 80 40 80 L120 80 Q136 80 136 64 L136 40 Q136 24 152 24 L250 24 Q266 24 266 40 L266 84 Q266 100 282 100 L360 100 Q376 100 376 116 L376 140" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
-                  <circle cx="24" cy="140" r="7" fill="#16a34a"/>
-                  <circle cx="80" cy="80" r="6" fill="#334155"/>
-                  <circle cx="136" cy="52" r="6" fill="#d9961a"/>
-                  <circle cx="200" cy="24" r="6" fill="#16a34a"/>
-                  <circle cx="266" cy="64" r="6" fill="#8b5cf6"/>
-                  <circle cx="320" cy="100" r="6" fill="#ec4899"/>
-                  <circle cx="376" cy="140" r="7" fill="#111827"/>
-                </svg>
-              </div>
-              <div class="a-key"><span><i style="background:#334155"></i>junction</span><span><i style="background:#d9961a"></i>roundabout</span><span><i style="background:#16a34a"></i>hill start</span><span><i style="background:#8b5cf6"></i>turnabout</span><span><i style="background:#ec4899"></i>reverse</span></div>
-            </div>
+            <p class="pitch">A mock driving test examiner for Ireland (RSA test). It plans a practice route around a test centre you pick, gives directions out loud while you drive, and after the drive gives a report in the format of the RSA driving test.</p>
+            <figure class="shot-real">
+              <img src="/assets/apps/argus-route-preview.webp" width="560" height="782" loading="lazy" decoding="async" alt="Argus Drive route screen: a planned practice route on the map with junctions, roundabouts and a hill start marked, the summary 63 min and 14.22 km, and buttons Drive this route, Preview, Another variation, Open in Google Maps / Waze.">
+            </figure>
             <ul>
-              <li><b>Practice routes, planned for you.</b> Pick a Dublin test centre, where you are now, or a spot on the map, and a length. It builds a loop that covers what the test covers: roundabouts, junctions, hill starts, turnabouts and reversing around a corner. "Another variation" gives a different route from the same place.</li>
-              <li><b>Preview the drive.</b> A pretend car drives the route first, so you see and hear every direction before you go. You can also open the route in Google Maps.</li>
+              <li><b>Practice routes, planned for you.</b> Pick a test centre or where you are now, and a length of 30, 45 or 60 minutes. You can avoid toll roads and unpaved roads, and routes never use motorways. For now the test centres on offer are three in Dublin. It builds a loop that covers what the test covers: roundabouts, junctions, hill starts, turnabouts and reversing around a corner. "Another variation" gives a different route from the same place.</li>
+              <li><b>Preview the drive.</b> A pretend car drives the route first, so you see and hear every direction before you go. You can also open the route in Google Maps or Waze.</li>
               <li><b>Three ways to drive.</b> A mock test with an instructor-style voice, directions to a destination you choose, or a free drive that is marked afterwards.</li>
-              <li><b>Records your drive.</b> GPS only, no camera, also with the screen locked on the phone.</li>
+              <li><b>Spoken directions</b> while you drive. You choose the voice and how fast it speaks.</li>
+              <li><b>Records your drive.</b> Location and speed only: no video, no sound. The phone app keeps recording with the screen locked.</li>
               <li><b>Report and replay.</b> Faults graded minor, serious or dangerous under the RSA headings, pinned on a map, with a pass or fail by the RSA rules and a replay of the drive.</li>
             </ul>
             <div class="foot">
-              <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">Mobile <small>iOS and Android app</small></span></div>
-              <div class="chips"><span class="chip">Built for Dublin (RSA)</span><span class="chip">Argus account</span></div>
+              <div class="chips plat"><span class="chip plabel">Available on</span><span class="chip">Web <small>in your browser</small></span><span class="chip">iPhone <small>App Store, Ireland</small></span></div>
+              <div class="chips"><span class="chip">Built for Ireland's RSA test</span><span class="chip">Dublin test centres for now</span><span class="chip">Free</span></div>
               <p class="note">Practice only. The routes are planned from open map data and are not official RSA test routes. It does not replace a driving instructor.</p>
-              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive →</a></div>
+              <div class="cta" style="margin:0"><a class="btn primary" href="https://argus.theintelliwise.com/" data-track="open_argus">Open Argus Drive in browser →</a><a class="btn" href="https://apps.apple.com/ie/app/argus-drive/id6843167615" target="_blank" rel="noopener" data-track="appstore_argus">Get the iPhone app on the App Store ↗</a></div>
+              <p class="note" style="border:0;padding:0">iPhone app available in Ireland.</p>
             </div>
           </article>
 
