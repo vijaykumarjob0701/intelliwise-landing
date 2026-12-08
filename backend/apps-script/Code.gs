@@ -16,7 +16,7 @@ var SEED_IDEAS = [
   { id: 'prompt-gym',      title: 'Prompt Gym',      pitch: 'Short daily prompt-writing drills. You write a prompt, run it, and see how it scored against a clear rubric.' },
   { id: 'rag-debugger',    title: 'RAG Debugger',    pitch: 'Load your documents and a question. See which chunks were found, which were missed, and why the answer went wrong.' },
   { id: 'agent-stepper',   title: 'Agent Stepper',   pitch: 'Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.' },
-  { id: 'travel-agent',    title: 'Travel Agent',    pitch: 'An AI trip planner that builds a plan around how you like to travel. Each day is a timeline of real attractions and restaurants, with costs and weather, a Surprise me option when you are not sure where to go, and trip sharing with chat.' }
+  { id: 'travel-agent',    title: 'Travel Agent',    pitch: 'It first builds your travel personality from a short profile and an optional quiz. Then it suggests trips and plans that fit you, with a day-by-day timeline.' }
 ];
 
 var LEVELS = ['would_use', 'would_pay', 'keep_me_posted'];
