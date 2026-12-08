@@ -8,7 +8,7 @@ Free, no server, and visitors do not need any login.
 1. Open https://script.google.com and click **New project**. Name it `Intelliwise Apps`.
 2. Delete the sample code and paste all of `apps-script/Code.gs`. Save.
 3. In the function list pick **setup** and click **Run**. Allow the permissions it asks for.
-   This creates a Google Sheet called "Intelliwise Apps: ideas, votes, sign-ups" in your Drive (tabs: Ideas, Votes, Signups, Log) and adds the 5 starter ideas.
+   This creates a Google Sheet called "Intelliwise Apps: ideas, votes, sign-ups" in your Drive (tabs: Ideas, Votes, Signups, Log) and adds the 4 starter ideas (Prompt Gym, RAG Debugger, Agent Stepper, Travel Agent).
    The link to the sheet is in **Execution log**.
 4. Click **Deploy → New deployment → Web app**.
    - Execute as: **Me**

@@ -13,11 +13,10 @@
 
 var SEED_IDEAS = [
   // id must match the data-idea attribute of the card in apps/index.html
-  { id: 'argus-theory',    title: 'Argus Theory',    pitch: 'Practice for the driver theory test: short questions with a plain explanation after each answer.' },
-  { id: 'marginalia-cards', title: 'Marginalia Cards', pitch: 'Turn anything you saved in Marginalia into flashcards that come back just before you forget them.' },
   { id: 'prompt-gym',      title: 'Prompt Gym',      pitch: 'Short daily prompt-writing drills. You write a prompt, run it, and see how it scored against a clear rubric.' },
   { id: 'rag-debugger',    title: 'RAG Debugger',    pitch: 'Load your documents and a question. See which chunks were found, which were missed, and why the answer went wrong.' },
-  { id: 'agent-stepper',   title: 'Agent Stepper',   pitch: 'Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.' }
+  { id: 'agent-stepper',   title: 'Agent Stepper',   pitch: 'Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.' },
+  { id: 'travel-agent',    title: 'Travel Agent',    pitch: 'An AI trip planner that builds a plan around how you like to travel. Each day is a timeline of real attractions and restaurants, with costs and weather, a Surprise me option when you are not sure where to go, and trip sharing with chat.' }
 ];
 
 var LEVELS = ['would_use', 'would_pay', 'keep_me_posted'];

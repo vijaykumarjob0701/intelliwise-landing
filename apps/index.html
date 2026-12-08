@@ -124,7 +124,8 @@
     .a-key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem;vertical-align:-1px}
 
     /* ideas */
-    .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+    .ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media(max-width:760px){.ideas{grid-template-columns:1fr}}
     .idea{display:flex;flex-direction:column;gap:.5rem;background:var(--panel);border:1px dashed color-mix(in srgb,var(--amber) 55%,var(--rule));border-radius:var(--r);padding:1.05rem 1.15rem 1.1rem}
     .idea .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
     .idea .tr{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
@@ -286,21 +287,7 @@
         <p class="preview" role="note"><b>Preview mode.</b> The vote and sign-up forms are not connected yet. You can try them, but nothing is sent or saved.</p>
         <div class="ideas" id="idea-list">
 
-          <article class="idea" data-idea="argus-theory">
-            <div class="row"><span class="tr">Driving · extends Argus Drive</span><span class="badge prop">Proposal</span></div>
-            <h3>Argus Theory</h3>
-            <p>Practice for the driver theory test: short questions, and a plain explanation after each answer.</p>
-            <div class="who"><b>For:</b> learner drivers in Ireland</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
-          </article>
 
-          <article class="idea" data-idea="marginalia-cards">
-            <div class="row"><span class="tr">Study · extends Marginalia</span><span class="badge prop">Proposal</span></div>
-            <h3>Marginalia Cards</h3>
-            <p>Turn anything you saved in Marginalia into flashcards that come back just before you forget them.</p>
-            <div class="who"><b>For:</b> people who learn from videos, PDFs and web pages</div>
-            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
-          </article>
 
           <article class="idea" data-idea="prompt-gym">
             <div class="row"><span class="tr">AI skills</span><span class="badge prop">Proposal</span></div>
@@ -323,6 +310,14 @@
             <h3>Agent Stepper</h3>
             <p>Watch an AI agent loop one step at a time: the plan, each tool call, the cost, and where it fails.</p>
             <div class="who"><b>For:</b> developers learning how agents work</div>
+            <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
+          </article>
+
+          <article class="idea" data-idea="travel-agent">
+            <div class="row"><span class="tr">Travel · AI planner</span><span class="badge prop">Proposal</span></div>
+            <h3>Travel Agent</h3>
+            <p>An AI trip planner that builds a plan around how you like to travel. Each day is a timeline of real attractions and restaurants, with costs and weather, a Surprise me option when you are not sure where to go, and trip sharing with chat.</p>
+            <div class="who"><b>For:</b> people planning a trip, on their own or with friends</div>
             <div class="acts"><button class="btn small vote" type="button" aria-pressed="false" data-vote><span class="lbl-t">▲ Vote</span><span class="n" hidden></span></button><button class="btn small" type="button" data-signup>Sign up early</button><span class="stat" data-stat></span></div>
           </article>
 
