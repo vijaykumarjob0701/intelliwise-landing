@@ -22,10 +22,13 @@ var SEED_IDEAS = [
 var LEVELS = ['would_use', 'would_use_regularly', 'keep_me_posted'];
 // Old name from before the "I'd use it regularly" wording. Accepted and stored as the new name.
 var LEVEL_ALIASES = { would_pay: 'would_use_regularly' };
+// Where the visitor came from: the utm_* tags on the link they clicked, plus the site that linked to us.
+// These are always added at the END of a row, so existing columns keep their positions.
+var ATTR_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'referrer'];
 var SHEETS = {
-  Ideas:   ['id', 'title', 'pitch', 'status', 'source', 'submitted_at', 'contact'],
-  Votes:   ['time', 'idea_id', 'browser'],
-  Signups: ['time', 'email', 'idea_id', 'level'],
+  Ideas:   ['id', 'title', 'pitch', 'status', 'source', 'submitted_at', 'contact'].concat(ATTR_FIELDS),
+  Votes:   ['time', 'idea_id', 'browser'].concat(ATTR_FIELDS),
+  Signups: ['time', 'email', 'idea_id', 'level'].concat(ATTR_FIELDS),
   Log:     ['time', 'event']
 };
 var MAX_WRITES_PER_MINUTE = 40;       // whole site, spam brake
@@ -44,6 +47,7 @@ function setup() {
       sh.setFrozenRows(1);
     }
   });
+  ensureHeaders(ss);
   var first = ss.getSheetByName('Sheet1');
   if (first && ss.getSheets().length > 1) ss.deleteSheet(first);
   var ideas = ss.getSheetByName('Ideas');
@@ -76,6 +80,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return out({ ok: false, error: 'busy' });
   try {
+    ensureHeaders();   // adds the utm_*/referrer header names to existing sheets if they are missing
     if (!allowWrite(String(body.browser || ''))) return out({ ok: false, error: 'slow_down' });
     switch (body.action) {
       case 'vote':   return out(vote(body));
@@ -99,7 +104,7 @@ function vote(b) {
   // but it stops casual double voting. Review the Votes sheet if a count looks odd.
   var rows = sh.getLastRow() > 1 ? sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues() : [];
   for (var i = 0; i < rows.length; i++) if (rows[i][0] === ideaId && rows[i][1] === browser) return readPublic({ already: true });
-  sh.appendRow([new Date(), ideaId, browser]);
+  sh.appendRow([new Date(), ideaId, browser].concat(attrRow(sh, 'Votes', b)));
   return readPublic();
 }
 
@@ -110,7 +115,8 @@ function submitIdea(b) {
   if (contact && !validEmail(contact)) return { ok: false, error: 'bad_email' };
   var id = 'v-' + Utilities.getUuid().slice(0, 8);
   // Visitor ideas wait for you to review them. Change status to "approved" in the Ideas sheet to show one on the page.
-  sheet('Ideas').appendRow([id, title, pitch, 'pending', 'visitor', new Date(), contact]);
+  var ideasSh = sheet('Ideas');
+  ideasSh.appendRow([id, title, pitch, 'pending', 'visitor', new Date(), contact].concat(attrRow(ideasSh, 'Ideas', b)));
   return { ok: true, pending: true };
 }
 
@@ -127,10 +133,11 @@ function signup(b) {
     if (rows[i][1] === email && rows[i][2] === ideaId) {            // same email + idea: update, do not double count
       sh.getRange(i + 2, 1).setValue(new Date());
       sh.getRange(i + 2, 4).setValue(level);
+      fillEmptyAttr(sh, i + 2, b);   // keep the first known source; only fill blanks
       return readPublic({ updated: true });
     }
   }
-  sh.appendRow([new Date(), email, ideaId, level]);
+  sh.appendRow([new Date(), email, ideaId, level].concat(attrRow(sh, 'Signups', b)));
   return readPublic();
 }
 
@@ -189,6 +196,58 @@ function allowWrite(browser) {
   }
   return true;
 }
+// Adds any header names from SHEETS that are missing from a sheet's header row, to the right of the last used column.
+// Never moves, renames or deletes existing headers or data, so it is safe to run on the live sheet.
+function ensureHeaders(ss) {
+  ss = ss || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  Object.keys(SHEETS).forEach(function (name) {
+    var sh = ss.getSheetByName(name);
+    if (!sh || sh.getLastRow() === 0) return;
+    var width = Math.max(sh.getLastColumn(), 1);
+    var have = sh.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim(); });
+    while (have.length && have[have.length - 1] === '') have.pop();
+    SHEETS[name].forEach(function (h) {
+      if (have.indexOf(h) < 0) { have.push(h); sh.getRange(1, have.length).setValue(h); }
+    });
+  });
+}
+
+/* ---------- where the visitor came from (utm_* and referrer) ---------- */
+
+function attrValues(b) {
+  return ATTR_FIELDS.map(function (k) { return k === 'referrer' ? cleanHost(b.referrer) : clean(b[k], 100); });
+}
+// Column number (1-based) of each attribution header in this sheet, found by name. 0 = header missing.
+function attrCols(sh) {
+  var have = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(function (h) { return String(h).trim(); });
+  return ATTR_FIELDS.map(function (k) { return have.indexOf(k) + 1; });
+}
+// For appendRow: the tail of the new row, starting right after the sheet's fixed leading columns,
+// so each value lands under its own header (by name), even if someone added or moved columns by hand.
+function attrRow(sh, name, b) {
+  var cols = attrCols(sh), vals = attrValues(b), width = Math.max.apply(null, cols);
+  var fixed = SHEETS[name].length - ATTR_FIELDS.length;
+  var row = [];
+  for (var c = fixed + 1; c <= width; c++) {
+    var i = cols.indexOf(c);
+    row.push(i >= 0 ? vals[i] : '');
+  }
+  return row;
+}
+function fillEmptyAttr(sh, rowNumber, b) {
+  var cols = attrCols(sh), vals = attrValues(b);
+  cols.forEach(function (c, i) {
+    if (!c || !vals[i]) return;
+    var cell = sh.getRange(rowNumber, c);
+    if (String(cell.getValue()) === '') cell.setValue(vals[i]);
+  });
+}
+function cleanHost(s) {
+  var t = String(s == null ? '' : s).trim().toLowerCase();
+  t = t.replace(/^[a-z]+:\/\//, '').split(/[\/?#]/)[0].replace(/:\d+$/, '');
+  return /^[a-z0-9.-]{1,100}$/.test(t) ? t : '';
+}
+
 function clean(s, max) {
   var t = String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
   return /^[=+\-@]/.test(t) ? "'" + t : t;   // a cell that starts with = would run as a formula in Sheets

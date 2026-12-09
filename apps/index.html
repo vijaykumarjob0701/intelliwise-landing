@@ -482,8 +482,36 @@
     var previewVotes = {};          // preview mode only: never shown as a count
 
     // ---- talking to the backend ----
+    // ---- where the visitor came from: utm_* on the link, and the site that linked here ----
+    // First touch within this tab's session: the first page view that carries any utm_* tag is kept in sessionStorage,
+    // and later page views (with or without utm_* tags) do not replace it. The referrer host is kept the same way,
+    // but links from our own sites (*.theintelliwise.com) are not counted as a referrer.
+    var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    function cleanAttr(v) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 100); }
+    function referrerHost() {
+      try {
+        if (!document.referrer) return "";
+        var h = new URL(document.referrer).hostname.toLowerCase();
+        return (h === "theintelliwise.com" || /\.theintelliwise\.com$/.test(h)) ? "" : h.slice(0, 100);
+      } catch (e) { return ""; }
+    }
+    var attribution = (function () {
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem("iw_apps_attr") || "{}") || {}; } catch (e) { saved = {}; }
+      var q = new URLSearchParams(location.search), fromUrl = {}, hasUtm = false;
+      ATTR_KEYS.forEach(function (k) { fromUrl[k] = cleanAttr(q.get(k)); if (fromUrl[k]) hasUtm = true; });
+      var savedHasUtm = ATTR_KEYS.some(function (k) { return !!cleanAttr(saved[k]); });
+      if (hasUtm && !savedHasUtm) ATTR_KEYS.forEach(function (k) { saved[k] = fromUrl[k]; });
+      if (!saved.referrer) saved.referrer = referrerHost();
+      try { sessionStorage.setItem("iw_apps_attr", JSON.stringify(saved)); } catch (e) {}
+      var out = {};
+      ATTR_KEYS.concat(["referrer"]).forEach(function (k) { out[k] = cleanAttr(saved[k]); });
+      return out;
+    })();
+
     function call(payload) {
       payload.browser = browserId;
+      for (var k in attribution) payload[k] = attribution[k];   // utm_* and referrer, empty strings if none
       payload.elapsed = Date.now() - loadedAt;
       // text/plain keeps this a "simple" request, so the browser sends no CORS preflight (Apps Script cannot answer one).
       return fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
